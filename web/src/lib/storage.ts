@@ -197,9 +197,9 @@ export function saveRating(rating: number, pool: Pool): void {
 
 const STYLES = ['easy', 'balanced', 'engine'] as const
 
-/** How "Better was ..." moves are chosen (default: balanced). */
+/** How "Better was ..." moves are chosen (default: easy, shown as "Moves I’d find"). */
 export function loadAdviceStyle(): AdviceStyle {
-  return loadPreference('advice', STYLES, 'balanced')
+  return loadPreference('advice', STYLES, 'easy')
 }
 
 export function saveAdviceStyle(style: AdviceStyle): void {

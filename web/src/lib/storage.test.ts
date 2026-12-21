@@ -6,11 +6,13 @@ import {
   clearRecent,
   findAnalysis,
   gameId,
+  loadAdviceStyle,
   loadArrows,
   loadPerspective,
   loadRecent,
   loadShortcuts,
   removeRecent,
+  saveAdviceStyle,
   saveArrows,
   savePerspective,
   saveRecent,
@@ -66,6 +68,12 @@ describe('preferences', () => {
     expect(loadPerspective()).toBeNull()
     expect(loadArrows()).toBe(true)
     expect(loadShortcuts()).toBe(true)
+  })
+
+  it("default to \"Moves I'd find\" advice and keep a saved style", () => {
+    expect(loadAdviceStyle()).toBe('easy')
+    saveAdviceStyle('balanced')
+    expect(loadAdviceStyle()).toBe('balanced')
   })
 
   it('round-trip, under the keys the spec names', () => {

@@ -102,7 +102,8 @@ suggests a findable move that is nearly as good and says what the engine prefers
 the engine's plan hard and offers a simpler move that keeps most of the advantage. The report carries every
 candidate with its chance of being found at each level, so the web page's "Advice for players around ..."
 setting (your rating, and "Moves I'd find", "Balanced" or "Engine's best") changes the advice without a new
-analysis. Grades and win chances stay the engine's.
+analysis. "Moves I'd find" is the default, on the server and in the page. Grades and win chances stay the
+engine's.
 
 #### Maia-3
 

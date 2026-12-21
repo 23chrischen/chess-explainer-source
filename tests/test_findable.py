@@ -11,7 +11,7 @@ import pytest
 
 from chess_explainer.engine import EngineLine
 from chess_explainer.explain import Explainer, _MoveExplainer
-from chess_explainer.findable import PLACEHOLDER, STYLES, Better, Option, Step, compose, fill, pick
+from chess_explainer.findable import DEFAULT_STYLE, PLACEHOLDER, STYLES, Better, Option, Step, compose, fill, pick
 
 from test_human import StubHuman
 from test_quick_wins import line_of, make_ctx
@@ -37,12 +37,12 @@ def better(options, played=0.30):
 
 def test_keeps_the_engine_move_when_it_is_findable():
     e, a = opt("E", 0.60, 0.15, engine=True), opt("A", 0.59, 0.50)
-    assert pick([e, a], 0.30, 1500) == (e, False, None)
+    assert pick([e, a], 0.30, 1500, "balanced") == (e, False, None)
 
 
 def test_swaps_in_an_easier_move_that_is_nearly_as_good():
     e, a, far = opt("E", 0.60, 0.02, engine=True), opt("A", 0.57, 0.40), opt("F", 0.50, 0.90)
-    assert pick([e, a, far], 0.30, 1500) == (a, False, None)
+    assert pick([e, a, far], 0.30, 1500, "balanced") == (a, False, None)
     assert compose(better([e, a, far]), 1500, "balanced") == (
         "Better was A. The engine's top move is E, but only 2% of players around 1500 would find it.")
     # "Moves I'd find" gives up more for an easier move; "Engine's best" never does.
@@ -52,14 +52,14 @@ def test_swaps_in_an_easier_move_that_is_nearly_as_good():
 
 def test_hard_engine_move_with_a_simpler_fallback():
     e, simpler = opt("E", 0.80, 0.03, engine=True), opt("S", 0.62, 0.30)
-    assert pick([e, simpler], 0.30, 1500) == (e, True, simpler)
+    assert pick([e, simpler], 0.30, 1500, "balanced") == (e, True, simpler)
     assert compose(better([e, simpler]), 1500, "balanced") == (
         "Better was E. It is hard to find: only 3% of players around 1500 would play it. Or S.")
 
 
 def test_a_fallback_must_keep_most_of_the_advantage():
     e, weak = opt("E", 0.80, 0.03, engine=True), opt("W", 0.50, 0.60)  # recovers 0.20 of 0.50
-    assert pick([e, weak], 0.30, 1500) == (e, True, None)
+    assert pick([e, weak], 0.30, 1500, "balanced") == (e, True, None)
 
 
 def test_the_hardest_step_decides_and_is_named():
@@ -67,7 +67,7 @@ def test_the_hardest_step_decides_and_is_named():
     e = opt("E", 0.70, 0.45, engine=True, steps=[("S1", 0.08), ("S2", 0.60)])
     a = opt("A", 0.66, 0.30)
     assert e.findability(1500) == (0.08, 0)
-    chosen, hard, _ = pick([e, a], 0.30, 1500)
+    chosen, hard, _ = pick([e, a], 0.30, 1500, "balanced")
     assert chosen is a and not hard
     hard_only = opt("E", 0.70, 0.45, engine=True, steps=[("S1", 0.04)])
     assert compose(better([hard_only]), 1500, "balanced") == "Better was E. Then S1 (4%)."
@@ -75,8 +75,8 @@ def test_the_hardest_step_decides_and_is_named():
 
 def test_levels_change_the_choice():
     e, a = opt("E", 0.60, 0.16, engine=True), opt("A", 0.58, 0.60)
-    assert pick([e, a], 0.30, 1500)[0] is e      # 16% at 1500
-    assert pick([e, a], 0.30, 1100)[0] is a      # 8% at 1100
+    assert pick([e, a], 0.30, 1500, "balanced")[0] is e      # 16% at 1500
+    assert pick([e, a], 0.30, 1100, "balanced")[0] is a      # 8% at 1100
 
 
 def test_moves_id_find_is_never_harder_than_balanced():
@@ -97,7 +97,7 @@ def test_moves_id_find_is_never_harder_than_balanced():
 
 def test_small_gains_keep_the_engine_move():
     e, a = opt("E", 0.33, 0.01, engine=True), opt("A", 0.32, 0.90)
-    assert pick([e, a], 0.30, 1500) == (e, False, None)
+    assert pick([e, a], 0.30, 1500, "balanced") == (e, False, None)
 
 
 @pytest.mark.parametrize("case", CASES["cases"], ids=lambda c: c["name"])
@@ -186,3 +186,8 @@ def test_templates_name_whose_level_it_is():
     assert compose(b, 1500, "balanced", "players at your level") == (
         "Better was A. The engine's top move is E, but only 2% of players at your level would find it.")
     assert compose(b, 1500, "balanced").endswith("only 2% of players around 1500 would find it.")
+
+
+def test_default_style_is_moves_id_find():
+    # The server writes "Better was ..." in this style before the reader picks one (web default: 'easy' too).
+    assert DEFAULT_STYLE == "easy"

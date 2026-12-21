@@ -34,7 +34,7 @@ from .human import percent
 
 # style -> (how much value may be given up for an easier move, how findable it must be)
 STYLES = {"easy": (0.10, 0.20), "balanced": (0.05, 0.10), "engine": (0.0, 0.0)}
-DEFAULT_STYLE = "balanced"
+DEFAULT_STYLE = "easy"  # "Moves I'd find"
 MIN_GAIN = 0.05     # a "better" move must gain at least this much over the move played
 ONLY_GAP = 0.10     # a puzzle step: the second-best move is at least this much worse
 ENOUGH = 0.10       # an easier move is worth recommending once this share find it
