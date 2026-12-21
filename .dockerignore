@@ -1,0 +1,14 @@
+.git
+.github
+.vite
+.venv
+**/__pycache__
+**/node_modules
+chess_explainer/webapp
+web/dist
+tests
+tools
+docs
+*.pgn
+*.egg-info
+.claude

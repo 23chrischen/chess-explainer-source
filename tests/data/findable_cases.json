@@ -1,0 +1,4130 @@
+{
+ "_note": "compose() results shared by tests/test_findable.py and web/src/lib/findable.test.ts.",
+ "cases": [
+  {
+   "name": "engine-findable-1100-easy",
+   "level": 1100,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.075,
+       "1500": 0.15,
+       "1900": 0.195
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.59,
+      "engine": false,
+      "p": {
+       "1100": 0.25,
+       "1500": 0.5,
+       "1900": 0.65
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was A. The engine's top move is E, but only 8% of players around 1100 would find it."
+  },
+  {
+   "name": "engine-findable-1100-balanced",
+   "level": 1100,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.075,
+       "1500": 0.15,
+       "1900": 0.195
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.59,
+      "engine": false,
+      "p": {
+       "1100": 0.25,
+       "1500": 0.5,
+       "1900": 0.65
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was A. The engine's top move is E, but only 8% of players around 1100 would find it."
+  },
+  {
+   "name": "engine-findable-1100-engine",
+   "level": 1100,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.075,
+       "1500": 0.15,
+       "1900": 0.195
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.59,
+      "engine": false,
+      "p": {
+       "1100": 0.25,
+       "1500": 0.5,
+       "1900": 0.65
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "engine-findable-1500-easy",
+   "level": 1500,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.075,
+       "1500": 0.15,
+       "1900": 0.195
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.59,
+      "engine": false,
+      "p": {
+       "1100": 0.25,
+       "1500": 0.5,
+       "1900": 0.65
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was A. The engine's top move is E, but only 15% of players around 1500 would find it."
+  },
+  {
+   "name": "engine-findable-1500-balanced",
+   "level": 1500,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.075,
+       "1500": 0.15,
+       "1900": 0.195
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.59,
+      "engine": false,
+      "p": {
+       "1100": 0.25,
+       "1500": 0.5,
+       "1900": 0.65
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "engine-findable-1500-engine",
+   "level": 1500,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.075,
+       "1500": 0.15,
+       "1900": 0.195
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.59,
+      "engine": false,
+      "p": {
+       "1100": 0.25,
+       "1500": 0.5,
+       "1900": 0.65
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "engine-findable-1900-easy",
+   "level": 1900,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.075,
+       "1500": 0.15,
+       "1900": 0.195
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.59,
+      "engine": false,
+      "p": {
+       "1100": 0.25,
+       "1500": 0.5,
+       "1900": 0.65
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was A. The engine's top move is E, but only 20% of players around 1900 would find it."
+  },
+  {
+   "name": "engine-findable-1900-balanced",
+   "level": 1900,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.075,
+       "1500": 0.15,
+       "1900": 0.195
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.59,
+      "engine": false,
+      "p": {
+       "1100": 0.25,
+       "1500": 0.5,
+       "1900": 0.65
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "engine-findable-1900-engine",
+   "level": 1900,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.075,
+       "1500": 0.15,
+       "1900": 0.195
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.59,
+      "engine": false,
+      "p": {
+       "1100": 0.25,
+       "1500": 0.5,
+       "1900": 0.65
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "easier-swap-1100-easy",
+   "level": 1100,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.01,
+       "1500": 0.02,
+       "1900": 0.026
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.57,
+      "engine": false,
+      "p": {
+       "1100": 0.2,
+       "1500": 0.4,
+       "1900": 0.52
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "F",
+      "ref": "F",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was F.",
+      "simpler": "If you don't see it, F is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was F. The engine's top move is E, but only 1% of players around 1100 would find it."
+  },
+  {
+   "name": "easier-swap-1100-balanced",
+   "level": 1100,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.01,
+       "1500": 0.02,
+       "1900": 0.026
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.57,
+      "engine": false,
+      "p": {
+       "1100": 0.2,
+       "1500": 0.4,
+       "1900": 0.52
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "F",
+      "ref": "F",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was F.",
+      "simpler": "If you don't see it, F is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was A. The engine's top move is E, but only 1% of players around 1100 would find it."
+  },
+  {
+   "name": "easier-swap-1100-engine",
+   "level": 1100,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.01,
+       "1500": 0.02,
+       "1900": 0.026
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.57,
+      "engine": false,
+      "p": {
+       "1100": 0.2,
+       "1500": 0.4,
+       "1900": 0.52
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "F",
+      "ref": "F",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was F.",
+      "simpler": "If you don't see it, F is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "easier-swap-1500-easy",
+   "level": 1500,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.01,
+       "1500": 0.02,
+       "1900": 0.026
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.57,
+      "engine": false,
+      "p": {
+       "1100": 0.2,
+       "1500": 0.4,
+       "1900": 0.52
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "F",
+      "ref": "F",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was F.",
+      "simpler": "If you don't see it, F is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was F. The engine's top move is E, but only 2% of players around 1500 would find it."
+  },
+  {
+   "name": "easier-swap-1500-balanced",
+   "level": 1500,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.01,
+       "1500": 0.02,
+       "1900": 0.026
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.57,
+      "engine": false,
+      "p": {
+       "1100": 0.2,
+       "1500": 0.4,
+       "1900": 0.52
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "F",
+      "ref": "F",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was F.",
+      "simpler": "If you don't see it, F is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was A. The engine's top move is E, but only 2% of players around 1500 would find it."
+  },
+  {
+   "name": "easier-swap-1500-engine",
+   "level": 1500,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.01,
+       "1500": 0.02,
+       "1900": 0.026
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.57,
+      "engine": false,
+      "p": {
+       "1100": 0.2,
+       "1500": 0.4,
+       "1900": 0.52
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "F",
+      "ref": "F",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was F.",
+      "simpler": "If you don't see it, F is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "easier-swap-1900-easy",
+   "level": 1900,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.01,
+       "1500": 0.02,
+       "1900": 0.026
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.57,
+      "engine": false,
+      "p": {
+       "1100": 0.2,
+       "1500": 0.4,
+       "1900": 0.52
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "F",
+      "ref": "F",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was F.",
+      "simpler": "If you don't see it, F is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was F. The engine's top move is E, but only 3% of players around 1900 would find it."
+  },
+  {
+   "name": "easier-swap-1900-balanced",
+   "level": 1900,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.01,
+       "1500": 0.02,
+       "1900": 0.026
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.57,
+      "engine": false,
+      "p": {
+       "1100": 0.2,
+       "1500": 0.4,
+       "1900": 0.52
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "F",
+      "ref": "F",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was F.",
+      "simpler": "If you don't see it, F is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was A. The engine's top move is E, but only 3% of players around 1900 would find it."
+  },
+  {
+   "name": "easier-swap-1900-engine",
+   "level": 1900,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.6,
+      "engine": true,
+      "p": {
+       "1100": 0.01,
+       "1500": 0.02,
+       "1900": 0.026
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.57,
+      "engine": false,
+      "p": {
+       "1100": 0.2,
+       "1500": 0.4,
+       "1900": 0.52
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "F",
+      "ref": "F",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was F.",
+      "simpler": "If you don't see it, F is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "hard-with-simpler-1100-easy",
+   "level": 1100,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "S",
+      "ref": "S",
+      "value": 0.62,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was S.",
+      "simpler": "If you don't see it, S is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 2% of players around 1100 would play it. If you don't see it, S is easier and still recovers most of the ground."
+  },
+  {
+   "name": "hard-with-simpler-1100-balanced",
+   "level": 1100,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "S",
+      "ref": "S",
+      "value": 0.62,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was S.",
+      "simpler": "If you don't see it, S is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 2% of players around 1100 would play it. If you don't see it, S is easier and still recovers most of the ground."
+  },
+  {
+   "name": "hard-with-simpler-1100-engine",
+   "level": 1100,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "S",
+      "ref": "S",
+      "value": 0.62,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was S.",
+      "simpler": "If you don't see it, S is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "hard-with-simpler-1500-easy",
+   "level": 1500,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "S",
+      "ref": "S",
+      "value": 0.62,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was S.",
+      "simpler": "If you don't see it, S is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 3% of players around 1500 would play it. If you don't see it, S is easier and still recovers most of the ground."
+  },
+  {
+   "name": "hard-with-simpler-1500-balanced",
+   "level": 1500,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "S",
+      "ref": "S",
+      "value": 0.62,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was S.",
+      "simpler": "If you don't see it, S is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 3% of players around 1500 would play it. If you don't see it, S is easier and still recovers most of the ground."
+  },
+  {
+   "name": "hard-with-simpler-1500-engine",
+   "level": 1500,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "S",
+      "ref": "S",
+      "value": 0.62,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was S.",
+      "simpler": "If you don't see it, S is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "hard-with-simpler-1900-easy",
+   "level": 1900,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "S",
+      "ref": "S",
+      "value": 0.62,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was S.",
+      "simpler": "If you don't see it, S is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 4% of players around 1900 would play it. If you don't see it, S is easier and still recovers most of the ground."
+  },
+  {
+   "name": "hard-with-simpler-1900-balanced",
+   "level": 1900,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "S",
+      "ref": "S",
+      "value": 0.62,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was S.",
+      "simpler": "If you don't see it, S is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 4% of players around 1900 would play it. If you don't see it, S is easier and still recovers most of the ground."
+  },
+  {
+   "name": "hard-with-simpler-1900-engine",
+   "level": 1900,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "S",
+      "ref": "S",
+      "value": 0.62,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was S.",
+      "simpler": "If you don't see it, S is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "hard-no-simpler-1100-easy",
+   "level": 1100,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "W",
+      "ref": "W",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.3,
+       "1500": 0.6,
+       "1900": 0.78
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was W.",
+      "simpler": "If you don't see it, W is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 2% of players around 1100 would play it."
+  },
+  {
+   "name": "hard-no-simpler-1100-balanced",
+   "level": 1100,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "W",
+      "ref": "W",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.3,
+       "1500": 0.6,
+       "1900": 0.78
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was W.",
+      "simpler": "If you don't see it, W is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 2% of players around 1100 would play it."
+  },
+  {
+   "name": "hard-no-simpler-1100-engine",
+   "level": 1100,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "W",
+      "ref": "W",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.3,
+       "1500": 0.6,
+       "1900": 0.78
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was W.",
+      "simpler": "If you don't see it, W is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "hard-no-simpler-1500-easy",
+   "level": 1500,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "W",
+      "ref": "W",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.3,
+       "1500": 0.6,
+       "1900": 0.78
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was W.",
+      "simpler": "If you don't see it, W is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 3% of players around 1500 would play it."
+  },
+  {
+   "name": "hard-no-simpler-1500-balanced",
+   "level": 1500,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "W",
+      "ref": "W",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.3,
+       "1500": 0.6,
+       "1900": 0.78
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was W.",
+      "simpler": "If you don't see it, W is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 3% of players around 1500 would play it."
+  },
+  {
+   "name": "hard-no-simpler-1500-engine",
+   "level": 1500,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "W",
+      "ref": "W",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.3,
+       "1500": 0.6,
+       "1900": 0.78
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was W.",
+      "simpler": "If you don't see it, W is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "hard-no-simpler-1900-easy",
+   "level": 1900,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "W",
+      "ref": "W",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.3,
+       "1500": 0.6,
+       "1900": 0.78
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was W.",
+      "simpler": "If you don't see it, W is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 4% of players around 1900 would play it."
+  },
+  {
+   "name": "hard-no-simpler-1900-balanced",
+   "level": 1900,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "W",
+      "ref": "W",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.3,
+       "1500": 0.6,
+       "1900": 0.78
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was W.",
+      "simpler": "If you don't see it, W is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 4% of players around 1900 would play it."
+  },
+  {
+   "name": "hard-no-simpler-1900-engine",
+   "level": 1900,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.8,
+      "engine": true,
+      "p": {
+       "1100": 0.015,
+       "1500": 0.03,
+       "1900": 0.039
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "W",
+      "ref": "W",
+      "value": 0.5,
+      "engine": false,
+      "p": {
+       "1100": 0.3,
+       "1500": 0.6,
+       "1900": 0.78
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was W.",
+      "simpler": "If you don't see it, W is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "hard-step-1100-easy",
+   "level": 1100,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.02,
+         "1500": 0.04,
+         "1900": 0.04
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It only works if, after x, you follow up with S1, which only 2% of players around 1100 find."
+  },
+  {
+   "name": "hard-step-1100-balanced",
+   "level": 1100,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.02,
+         "1500": 0.04,
+         "1900": 0.04
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It only works if, after x, you follow up with S1, which only 2% of players around 1100 find."
+  },
+  {
+   "name": "hard-step-1100-engine",
+   "level": 1100,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.02,
+         "1500": 0.04,
+         "1900": 0.04
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "hard-step-1500-easy",
+   "level": 1500,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.02,
+         "1500": 0.04,
+         "1900": 0.04
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It only works if, after x, you follow up with S1, which only 4% of players around 1500 find."
+  },
+  {
+   "name": "hard-step-1500-balanced",
+   "level": 1500,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.02,
+         "1500": 0.04,
+         "1900": 0.04
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It only works if, after x, you follow up with S1, which only 4% of players around 1500 find."
+  },
+  {
+   "name": "hard-step-1500-engine",
+   "level": 1500,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.02,
+         "1500": 0.04,
+         "1900": 0.04
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "hard-step-1900-easy",
+   "level": 1900,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.02,
+         "1500": 0.04,
+         "1900": 0.04
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It only works if, after x, you follow up with S1, which only 4% of players around 1900 find."
+  },
+  {
+   "name": "hard-step-1900-balanced",
+   "level": 1900,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.02,
+         "1500": 0.04,
+         "1900": 0.04
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It only works if, after x, you follow up with S1, which only 4% of players around 1900 find."
+  },
+  {
+   "name": "hard-step-1900-engine",
+   "level": 1900,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.02,
+         "1500": 0.04,
+         "1900": 0.04
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "step-makes-swap-1100-easy",
+   "level": 1100,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.04,
+         "1500": 0.08,
+         "1900": 0.08
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       },
+       {
+        "ref": "S2",
+        "after": "x",
+        "uci": "S2",
+        "p": {
+         "1100": 0.3,
+         "1500": 0.6,
+         "1900": 0.6
+        },
+        "text": "It only works if, after x, you follow up with S2, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.66,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was A. The engine's top move is E, but only 4% of players around 1100 would find it."
+  },
+  {
+   "name": "step-makes-swap-1100-balanced",
+   "level": 1100,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.04,
+         "1500": 0.08,
+         "1900": 0.08
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       },
+       {
+        "ref": "S2",
+        "after": "x",
+        "uci": "S2",
+        "p": {
+         "1100": 0.3,
+         "1500": 0.6,
+         "1900": 0.6
+        },
+        "text": "It only works if, after x, you follow up with S2, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.66,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was A. The engine's top move is E, but only 4% of players around 1100 would find it."
+  },
+  {
+   "name": "step-makes-swap-1100-engine",
+   "level": 1100,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.04,
+         "1500": 0.08,
+         "1900": 0.08
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       },
+       {
+        "ref": "S2",
+        "after": "x",
+        "uci": "S2",
+        "p": {
+         "1100": 0.3,
+         "1500": 0.6,
+         "1900": 0.6
+        },
+        "text": "It only works if, after x, you follow up with S2, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.66,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "step-makes-swap-1500-easy",
+   "level": 1500,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.04,
+         "1500": 0.08,
+         "1900": 0.08
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       },
+       {
+        "ref": "S2",
+        "after": "x",
+        "uci": "S2",
+        "p": {
+         "1100": 0.3,
+         "1500": 0.6,
+         "1900": 0.6
+        },
+        "text": "It only works if, after x, you follow up with S2, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.66,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was A. The engine's top move is E, but only 8% of players around 1500 would find it."
+  },
+  {
+   "name": "step-makes-swap-1500-balanced",
+   "level": 1500,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.04,
+         "1500": 0.08,
+         "1900": 0.08
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       },
+       {
+        "ref": "S2",
+        "after": "x",
+        "uci": "S2",
+        "p": {
+         "1100": 0.3,
+         "1500": 0.6,
+         "1900": 0.6
+        },
+        "text": "It only works if, after x, you follow up with S2, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.66,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was A. The engine's top move is E, but only 8% of players around 1500 would find it."
+  },
+  {
+   "name": "step-makes-swap-1500-engine",
+   "level": 1500,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.04,
+         "1500": 0.08,
+         "1900": 0.08
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       },
+       {
+        "ref": "S2",
+        "after": "x",
+        "uci": "S2",
+        "p": {
+         "1100": 0.3,
+         "1500": 0.6,
+         "1900": 0.6
+        },
+        "text": "It only works if, after x, you follow up with S2, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.66,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "step-makes-swap-1900-easy",
+   "level": 1900,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.04,
+         "1500": 0.08,
+         "1900": 0.08
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       },
+       {
+        "ref": "S2",
+        "after": "x",
+        "uci": "S2",
+        "p": {
+         "1100": 0.3,
+         "1500": 0.6,
+         "1900": 0.6
+        },
+        "text": "It only works if, after x, you follow up with S2, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.66,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was A. The engine's top move is E, but only 8% of players around 1900 would find it."
+  },
+  {
+   "name": "step-makes-swap-1900-balanced",
+   "level": 1900,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.04,
+         "1500": 0.08,
+         "1900": 0.08
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       },
+       {
+        "ref": "S2",
+        "after": "x",
+        "uci": "S2",
+        "p": {
+         "1100": 0.3,
+         "1500": 0.6,
+         "1900": 0.6
+        },
+        "text": "It only works if, after x, you follow up with S2, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.66,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was A. The engine's top move is E, but only 8% of players around 1900 would find it."
+  },
+  {
+   "name": "step-makes-swap-1900-engine",
+   "level": 1900,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.225,
+       "1500": 0.45,
+       "1900": 0.585
+      },
+      "steps": [
+       {
+        "ref": "S1",
+        "after": "x",
+        "uci": "S1",
+        "p": {
+         "1100": 0.04,
+         "1500": 0.08,
+         "1900": 0.08
+        },
+        "text": "It only works if, after x, you follow up with S1, which only {pct} of players around {level} find."
+       },
+       {
+        "ref": "S2",
+        "after": "x",
+        "uci": "S2",
+        "p": {
+         "1100": 0.3,
+         "1500": 0.6,
+         "1900": 0.6
+        },
+        "text": "It only works if, after x, you follow up with S2, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.66,
+      "engine": false,
+      "p": {
+       "1100": 0.15,
+       "1500": 0.3,
+       "1900": 0.39
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "rare-everywhere-1100-easy",
+   "level": 1100,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.002,
+       "1500": 0.004,
+       "1900": 0.0052
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.69,
+      "engine": false,
+      "p": {
+       "1100": 0.0005,
+       "1500": 0.001,
+       "1900": 0.0013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only <1% of players around 1100 would play it."
+  },
+  {
+   "name": "rare-everywhere-1100-balanced",
+   "level": 1100,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.002,
+       "1500": 0.004,
+       "1900": 0.0052
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.69,
+      "engine": false,
+      "p": {
+       "1100": 0.0005,
+       "1500": 0.001,
+       "1900": 0.0013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only <1% of players around 1100 would play it."
+  },
+  {
+   "name": "rare-everywhere-1100-engine",
+   "level": 1100,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.002,
+       "1500": 0.004,
+       "1900": 0.0052
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.69,
+      "engine": false,
+      "p": {
+       "1100": 0.0005,
+       "1500": 0.001,
+       "1900": 0.0013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "rare-everywhere-1500-easy",
+   "level": 1500,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.002,
+       "1500": 0.004,
+       "1900": 0.0052
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.69,
+      "engine": false,
+      "p": {
+       "1100": 0.0005,
+       "1500": 0.001,
+       "1900": 0.0013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only <1% of players around 1500 would play it."
+  },
+  {
+   "name": "rare-everywhere-1500-balanced",
+   "level": 1500,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.002,
+       "1500": 0.004,
+       "1900": 0.0052
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.69,
+      "engine": false,
+      "p": {
+       "1100": 0.0005,
+       "1500": 0.001,
+       "1900": 0.0013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only <1% of players around 1500 would play it."
+  },
+  {
+   "name": "rare-everywhere-1500-engine",
+   "level": 1500,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.002,
+       "1500": 0.004,
+       "1900": 0.0052
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.69,
+      "engine": false,
+      "p": {
+       "1100": 0.0005,
+       "1500": 0.001,
+       "1900": 0.0013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "rare-everywhere-1900-easy",
+   "level": 1900,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.002,
+       "1500": 0.004,
+       "1900": 0.0052
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.69,
+      "engine": false,
+      "p": {
+       "1100": 0.0005,
+       "1500": 0.001,
+       "1900": 0.0013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 1% of players around 1900 would play it."
+  },
+  {
+   "name": "rare-everywhere-1900-balanced",
+   "level": 1900,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.002,
+       "1500": 0.004,
+       "1900": 0.0052
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.69,
+      "engine": false,
+      "p": {
+       "1100": 0.0005,
+       "1500": 0.001,
+       "1900": 0.0013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E. It is hard to find: only 1% of players around 1900 would play it."
+  },
+  {
+   "name": "rare-everywhere-1900-engine",
+   "level": 1900,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.7,
+      "engine": true,
+      "p": {
+       "1100": 0.002,
+       "1500": 0.004,
+       "1900": 0.0052
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.69,
+      "engine": false,
+      "p": {
+       "1100": 0.0005,
+       "1500": 0.001,
+       "1900": 0.0013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "small-gain-1100-easy",
+   "level": 1100,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.33,
+      "engine": true,
+      "p": {
+       "1100": 0.005,
+       "1500": 0.01,
+       "1900": 0.013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.32,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "small-gain-1100-balanced",
+   "level": 1100,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.33,
+      "engine": true,
+      "p": {
+       "1100": 0.005,
+       "1500": 0.01,
+       "1900": 0.013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.32,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "small-gain-1100-engine",
+   "level": 1100,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.33,
+      "engine": true,
+      "p": {
+       "1100": 0.005,
+       "1500": 0.01,
+       "1900": 0.013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.32,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "small-gain-1500-easy",
+   "level": 1500,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.33,
+      "engine": true,
+      "p": {
+       "1100": 0.005,
+       "1500": 0.01,
+       "1900": 0.013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.32,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "small-gain-1500-balanced",
+   "level": 1500,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.33,
+      "engine": true,
+      "p": {
+       "1100": 0.005,
+       "1500": 0.01,
+       "1900": 0.013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.32,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "small-gain-1500-engine",
+   "level": 1500,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.33,
+      "engine": true,
+      "p": {
+       "1100": 0.005,
+       "1500": 0.01,
+       "1900": 0.013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.32,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "small-gain-1900-easy",
+   "level": 1900,
+   "style": "easy",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.33,
+      "engine": true,
+      "p": {
+       "1100": 0.005,
+       "1500": 0.01,
+       "1900": 0.013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.32,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "small-gain-1900-balanced",
+   "level": 1900,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.33,
+      "engine": true,
+      "p": {
+       "1100": 0.005,
+       "1500": 0.01,
+       "1900": 0.013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.32,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "small-gain-1900-engine",
+   "level": 1900,
+   "style": "engine",
+   "better": {
+    "played_value": 0.3,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.33,
+      "engine": true,
+      "p": {
+       "1100": 0.005,
+       "1500": 0.01,
+       "1900": 0.013
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground."
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.32,
+      "engine": false,
+      "p": {
+       "1100": 0.45,
+       "1500": 0.9,
+       "1900": 1
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground."
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  },
+  {
+   "name": "easy-never-stricter-1100-easy",
+   "level": 1100,
+   "style": "easy",
+   "better": {
+    "played_value": 0.5659,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.673,
+      "engine": true,
+      "p": {
+       "1100": 0.0265,
+       "1500": 0.0267,
+       "1900": 0.0259
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.668,
+      "engine": false,
+      "p": {
+       "1100": 0.1107,
+       "1500": 0.1061,
+       "1900": 0.1169
+      },
+      "steps": [
+       {
+        "ref": "S",
+        "after": "x",
+        "uci": "S",
+        "p": {
+         "1100": 0.7029,
+         "1500": 0.8874,
+         "1900": 0.9793
+        },
+        "text": "It only works if, after x, you follow up with S, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     },
+     {
+      "uci": "B",
+      "ref": "B",
+      "value": 0.657,
+      "engine": false,
+      "p": {
+       "1100": 0.1661,
+       "1500": 0.1737,
+       "1900": 0.1696
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was B.",
+      "simpler": "If you don't see it, B is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     },
+     {
+      "uci": "C",
+      "ref": "C",
+      "value": 0.646,
+      "engine": false,
+      "p": {
+       "1100": 0.1104,
+       "1500": 0.105,
+       "1900": 0.1223
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was C.",
+      "simpler": "If you don't see it, C is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     },
+     {
+      "uci": "D",
+      "ref": "D",
+      "value": 0.617,
+      "engine": false,
+      "p": {
+       "1100": 0.0616,
+       "1500": 0.0436,
+       "1900": 0.0234
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was D.",
+      "simpler": "If you don't see it, D is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was B. The engine's top move is E, but only 3% of players around 1100 would find it."
+  },
+  {
+   "name": "easy-never-stricter-1100-balanced",
+   "level": 1100,
+   "style": "balanced",
+   "better": {
+    "played_value": 0.5659,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.673,
+      "engine": true,
+      "p": {
+       "1100": 0.0265,
+       "1500": 0.0267,
+       "1900": 0.0259
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.668,
+      "engine": false,
+      "p": {
+       "1100": 0.1107,
+       "1500": 0.1061,
+       "1900": 0.1169
+      },
+      "steps": [
+       {
+        "ref": "S",
+        "after": "x",
+        "uci": "S",
+        "p": {
+         "1100": 0.7029,
+         "1500": 0.8874,
+         "1900": 0.9793
+        },
+        "text": "It only works if, after x, you follow up with S, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     },
+     {
+      "uci": "B",
+      "ref": "B",
+      "value": 0.657,
+      "engine": false,
+      "p": {
+       "1100": 0.1661,
+       "1500": 0.1737,
+       "1900": 0.1696
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was B.",
+      "simpler": "If you don't see it, B is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     },
+     {
+      "uci": "C",
+      "ref": "C",
+      "value": 0.646,
+      "engine": false,
+      "p": {
+       "1100": 0.1104,
+       "1500": 0.105,
+       "1900": 0.1223
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was C.",
+      "simpler": "If you don't see it, C is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     },
+     {
+      "uci": "D",
+      "ref": "D",
+      "value": 0.617,
+      "engine": false,
+      "p": {
+       "1100": 0.0616,
+       "1500": 0.0436,
+       "1900": 0.0234
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was D.",
+      "simpler": "If you don't see it, D is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was B. The engine's top move is E, but only 3% of players around 1100 would find it."
+  },
+  {
+   "name": "easy-never-stricter-1100-engine",
+   "level": 1100,
+   "style": "engine",
+   "better": {
+    "played_value": 0.5659,
+    "level": 1500,
+    "style": "balanced",
+    "text": "",
+    "options": [
+     {
+      "uci": "E",
+      "ref": "E",
+      "value": 0.673,
+      "engine": true,
+      "p": {
+       "1100": 0.0265,
+       "1500": 0.0267,
+       "1900": 0.0259
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was E.",
+      "simpler": "If you don't see it, E is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     },
+     {
+      "uci": "A",
+      "ref": "A",
+      "value": 0.668,
+      "engine": false,
+      "p": {
+       "1100": 0.1107,
+       "1500": 0.1061,
+       "1900": 0.1169
+      },
+      "steps": [
+       {
+        "ref": "S",
+        "after": "x",
+        "uci": "S",
+        "p": {
+         "1100": 0.7029,
+         "1500": 0.8874,
+         "1900": 0.9793
+        },
+        "text": "It only works if, after x, you follow up with S, which only {pct} of players around {level} find."
+       }
+      ],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was A.",
+      "simpler": "If you don't see it, A is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     },
+     {
+      "uci": "B",
+      "ref": "B",
+      "value": 0.657,
+      "engine": false,
+      "p": {
+       "1100": 0.1661,
+       "1500": 0.1737,
+       "1900": 0.1696
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was B.",
+      "simpler": "If you don't see it, B is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     },
+     {
+      "uci": "C",
+      "ref": "C",
+      "value": 0.646,
+      "engine": false,
+      "p": {
+       "1100": 0.1104,
+       "1500": 0.105,
+       "1900": 0.1223
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was C.",
+      "simpler": "If you don't see it, C is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     },
+     {
+      "uci": "D",
+      "ref": "D",
+      "value": 0.617,
+      "engine": false,
+      "p": {
+       "1100": 0.0616,
+       "1500": 0.0436,
+       "1900": 0.0234
+      },
+      "steps": [],
+      "line_uci": [],
+      "line": "",
+      "text": "Better was D.",
+      "simpler": "If you don't see it, D is easier and still recovers most of the ground.",
+      "san": "",
+      "score": ""
+     }
+    ],
+    "engine_hard": "The engine's top move is E, but only {pct} of players around {level} would find it.",
+    "hard": "It is hard to find: only {pct} of players around {level} would play it."
+   },
+   "text": "Better was E."
+  }
+ ]
+}

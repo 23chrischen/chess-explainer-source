@@ -1,0 +1,30 @@
+/* Player plate (spec §7.4): a 32px row (40px on mobile) over or under the board. */
+.plate { display: flex; align-items: center; gap: 12px; min-width: 0; height: 32px; padding-left: 28px; }
+.plate[data-mobile] { height: 40px; padding: 0 16px; }
+
+.plate-swatch { width: 16px; height: 16px; flex: none; border-radius: 4px; }
+.plate-swatch[data-side='white'] { background: var(--color-canvas); box-shadow: inset 0 0 0 1px rgb(24 29 38 / 0.28); }
+.plate-swatch[data-side='black'] { background: var(--color-ink); }
+
+.plate-name { flex: 0 1 auto; min-width: 0; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 500 16px/24px var(--font-sans); color: var(--color-ink); }
+.plate-accuracy { flex: none; display: inline-flex; gap: 4px; font: 400 14px/20px var(--font-sans); color: var(--color-muted); white-space: nowrap; }
+.plate-accuracy b { font-weight: 500; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.plate-dot { flex: none; width: 8px; height: 8px; border-radius: 9999px; background: var(--color-ink); }
+.plate-mated { flex: none; font: 500 14px/20px var(--font-sans); color: var(--color-coral); white-space: nowrap; }
+.plate-spacer { flex: 1 1 0; min-width: 0; }
+
+/* Captured pieces: chessground's cburnett art in a static (non-board) wrapper. Overlap within a type, a gap between types. */
+.cg-wrap.plate-pieces { position: static; display: inline-flex; flex: 0 1 auto; min-width: 0; width: auto; height: 20px; overflow: hidden; }
+.cg-wrap.plate-pieces piece { position: relative; top: auto; left: auto; display: block; flex: none; width: 20px; height: 20px;
+  will-change: auto; z-index: auto; }
+.cg-wrap.plate-pieces piece.same { margin-left: -6px; }
+.cg-wrap.plate-pieces piece.type { margin-left: 6px; }
+.plate-lead { flex: none; font: 500 14px/20px var(--font-sans); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+
+/* PlayerPlate measures itself and sets data-fit when it is too narrow (a phone, a lot captured, "checkmated"). */
+.plate[data-fit='tight'] .plate-pieces { height: 16px; }
+.plate[data-fit='tight'] .plate-pieces piece { width: 16px; height: 16px; }
+.plate[data-fit='tight'] .plate-pieces piece.same { margin-left: -8px; }
+.plate[data-fit='tight'] .plate-pieces piece.type { margin-left: 3px; }
+.plate[data-fit='lean'] .plate-pieces { display: none; }

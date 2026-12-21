@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chess-explainer"
+version = "0.1.0"
+description = "Explains every move of a chess game in plain, instructive language using Stockfish plus tactical and positional pattern detection."
+readme = "README.md"
+license = {text = "GPL-3.0-or-later"}
+requires-python = ">=3.9"
+dependencies = ["chess>=1.10,<2"]  # 2.0 renamed GameNode.comment (render.py); the browser build pins 1.11.2
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+chess-explainer = "chess_explainer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["chess_explainer*"]
+
+[tool.setuptools.package-data]
+# webapp/ is the web viewer, built by `cd web && npm run build` (not in git).
+chess_explainer = ["data/*.tsv", "data/LICENSE-openings.md", "webapp/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["engine: end-to-end tests that run Stockfish (skipped when it isn't installed)"]

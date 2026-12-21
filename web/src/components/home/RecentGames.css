@@ -1,0 +1,21 @@
+/* Recent games list (spec §7.21). The list is a grid of five columns shared by every row (subgrid), so the figures
+   line up down the page: title | accuracy | tallies | when | actions. When the list is narrower than 780px (the
+   right column of a 1024-1280 screen, tablets, phones) the rows collapse: title, meta and the stats stack on the
+   left; Open and remove sit on the right. */
+.recent-list { container-type: inline-size; container-name: recent; }
+.recent-rows { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-top: 1px solid var(--color-ink); margin: 0; padding: 0; list-style: none; }
+.recent-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: 16px;
+  padding: 16px 0; border-bottom: 1px solid var(--color-hairline); }
+.recent-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; grid-column: 1; margin-top: 4px; }
+.recent-main { min-width: 0; grid-column: 1; }
+.recent-actions { display: flex; align-items: center; gap: 8px; grid-column: 2; grid-row: 1 / span 2; }
+.recent-stats > .recent-tallies { order: -1; }
+.recent-stats > .recent-when { order: 2; }
+
+@container recent (min-width: 780px) {
+  .recent-rows { grid-template-columns: minmax(0, 1fr) max-content max-content 96px auto; }
+  .recent-row { column-gap: 24px; }
+  .recent-stats { display: contents; }
+  .recent-main, .recent-stats > *, .recent-actions { grid-column: auto; grid-row: auto; }
+  .recent-stats > .recent-tallies, .recent-stats > .recent-when { order: 0; }
+}

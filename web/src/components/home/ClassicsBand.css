@@ -1,0 +1,4 @@
+/* A classic card is a link on a tone background; pressed darkens it by 4% ink (no hover state). The tint goes through
+   --state-shadow so the focus ring's white gap (.focus-gap) composes with it. */
+.classic-card { --state-shadow: 0 0 #0000; box-shadow: var(--state-shadow); -webkit-tap-highlight-color: transparent; }
+.classic-card:active { --state-shadow: inset 0 0 0 999px rgb(24 29 38 / 0.04); }

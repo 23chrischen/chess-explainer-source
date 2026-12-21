@@ -1,0 +1,8 @@
+[Event "Stalemate trick"]
+[SetUp "1"]
+[FEN "7k/5Q2/6K1/8/8/8/8/8 w - - 0 1"]
+[White "Careless"]
+[Black "Lucky"]
+[Result "1/2-1/2"]
+
+1.Qf6+ Kg8 2.Qe7 Kh8 3.Qf7 1/2-1/2

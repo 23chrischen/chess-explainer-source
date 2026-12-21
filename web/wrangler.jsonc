@@ -1,0 +1,12 @@
+// Cloudflare Workers static-assets deploy of the browser-mode build (no server code runs; analysis is in the page).
+// In the Cloudflare dashboard: root directory /web, build `npm ci && npm run build:browser`,
+// deploy `npx wrangler deploy`, preview `npx wrangler versions upload`. See docs/deploy-cloudflare.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chess-explainer",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // Where vite.config.ts puts the build; it carries _headers (COOP/COEP) from browserAssets.ts.
+    "directory": "../chess_explainer/webapp"
+  }
+}

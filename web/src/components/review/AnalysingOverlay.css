@@ -1,0 +1,18 @@
+/* The review behind shows through, greyed and softened, while the analysis runs. */
+.analysing-overlay {
+  background: rgb(224 226 230 / 0.6); /* surface-strong at 60% */
+  backdrop-filter: blur(1px) grayscale(0.5);
+}
+
+/* A pawn turning on its own axis, like a piece spun between the fingers. Reduced motion stops it (index.css). */
+.analysing-pawn {
+  perspective: 200px;
+}
+.analysing-pawn svg {
+  animation: pawn-spin 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes pawn-spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}

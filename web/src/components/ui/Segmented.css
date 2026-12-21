@@ -1,0 +1,10 @@
+/* Segmented control (spec §7.21): a hairline track with 32px segments. The selected one is a surface-strong
+   fill with a border-strong keyline, not ink, so it never competes with a primary button beside it. */
+.seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--color-hairline); border-radius: var(--radius-sm);
+  background: var(--color-canvas); max-width: 100%; }
+.seg-item { appearance: none; flex: none; height: 32px; padding: 0 12px; border: 0; border-radius: var(--radius-chip);
+  background: transparent; color: var(--color-body); cursor: pointer; white-space: nowrap;
+  font: 500 14px/20px var(--font-sans); -webkit-tap-highlight-color: transparent; }
+.seg-item:active { background: var(--color-surface-strong); }
+.seg-item[aria-checked='true'] { background: var(--color-surface-strong); color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-border-strong); }
+.seg-item:focus-visible { outline-offset: 1px; }

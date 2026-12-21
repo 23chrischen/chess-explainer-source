@@ -1,0 +1,30 @@
+/* Home page layout (spec §6.7). `.home-wrap` is the page column: 16px at the sides on phones, 32 on tablets, and
+   from 1024 on max(48px, (100vw - 1280px) / 2), i.e. a 1280px content column centred in a 48px page margin. */
+.home-wrap { width: 100%; max-width: 1376px; margin-inline: auto; padding-inline: 16px; }
+@media (min-width: 768px) { .home-wrap { padding-inline: 32px; } }
+@media (min-width: 1024px) { .home-wrap { padding-inline: 48px; } }
+
+/* Nav anchors land below the 64px top bar. */
+.home-section { scroll-margin-top: 80px; }
+
+/* Hero: the start card comes right after the headline on phones; tablets stack the copy, then the card; from 1024
+   it is a 6fr / 6fr two-column grid with the card spanning the copy's rows. */
+.home-hero { display: grid; grid-template-columns: minmax(0, 1fr); padding: 32px 0 48px;
+  grid-template-areas: 'kicker' 'title' 'card' 'lede' 'specimen'; }
+.home-hero > * { min-width: 0; }
+.hero-kicker { grid-area: kicker; }
+.hero-title { grid-area: title; margin-top: 16px; }
+.hero-card { grid-area: card; margin-top: 24px; }
+.hero-lede { grid-area: lede; margin-top: 24px; }
+.hero-specimen { grid-area: specimen; margin-top: 40px; }
+
+@media (min-width: 768px) {
+  .home-hero { padding: 48px 0 64px; grid-template-areas: 'kicker' 'title' 'lede' 'specimen' 'card'; }
+  .hero-card { margin-top: 48px; }
+}
+@media (min-width: 1024px) {
+  .home-hero { column-gap: 64px; padding: 72px 0 96px; grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr; grid-template-areas: 'kicker card' 'title card' 'lede card' 'specimen card'; }
+  .hero-card { margin-top: 0; align-self: start; }
+  .hero-specimen { align-self: start; }
+}

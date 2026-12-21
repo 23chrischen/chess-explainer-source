@@ -1,0 +1,7 @@
+/* Move cells that the global .mcell rules (index.css) leave ambiguous: the cell being analysed, and a pending or
+   analysing cell that is also the current one (ink fill), where the muted text and the spinner arc would vanish. */
+.mcell[data-analysing] { color: var(--color-muted); font-weight: 400; }
+.mcell[aria-current='true'][data-pending],
+.mcell[aria-current='true'][data-analysing] { color: var(--color-white); }
+.mcell[aria-current='true'][data-pending]::after { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.6); }
+.mcell[aria-current='true'][data-analysing]::after { border-color: rgb(255 255 255 / 0.32); border-top-color: var(--color-white); }

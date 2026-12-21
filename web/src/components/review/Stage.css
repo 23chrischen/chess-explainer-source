@@ -1,0 +1,20 @@
+/* The stage (spec §7.3, §6.1): player plates, eval bar and board, and the controls row below them. The look of the
+   stage itself (radius, the cream preview fill and its 12px spread) is `.stage` in index.css. `--board` comes from
+   the workspace (§6.1) or the page that renders the stage. */
+.stage { width: calc(var(--board) + 28px); flex: none; }
+.stage-grid { display: grid; row-gap: 8px; }
+
+/* Rows: plate 32 · board · plate 32 · controls 64. The controls row is the preview strip's slot too. */
+.stage[data-mode='wide'] .stage-grid,
+.stage[data-mode='desktop'] .stage-grid { grid-template-rows: 32px auto 32px 64px; }
+.stage[data-mode='tablet'] .stage-grid { grid-template-rows: 32px auto 32px; } /* the bottom bar replaces the controls */
+
+.stage-board { display: flex; gap: 8px; min-width: 0; }
+
+/* Phone: full width, plates 40, the eval bar becomes a 6px strip above the board, no gaps. */
+.stage[data-mode='mobile'] { width: 100%; }
+.stage[data-mode='mobile'] .stage-grid { grid-template-rows: 40px auto 40px; row-gap: 0; }
+.stage[data-mode='mobile'] .stage-board { flex-direction: column; align-items: center; gap: 0; }
+.stage[data-mode='mobile'] .stage-board > .evalbar { align-self: stretch; }
+/* A spread would paint over the bars above and below it on a full-width stage. */
+.stage[data-mode='mobile'][data-preview] { box-shadow: none; border-radius: 0; }

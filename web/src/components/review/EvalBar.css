@@ -1,0 +1,15 @@
+/* Eval bar extras (spec §4.4, §7.5). The base look is `.evalbar` in index.css. */
+
+/* The figure sits 4px from the leader's end; `data-end` says which edge that is. */
+.evalbar-label[data-end='top'] { top: 4px; }
+.evalbar-label[data-end='bottom'] { bottom: 4px; }
+
+/* Mobile strip: 6px tall, full width, White's share from the left (from the right when flipped), no figure.
+   Doubled class so these rules win over the vertical ones whatever the CSS order is. */
+.evalbar.evalbar-h { width: 100%; height: 6px; }
+.evalbar.evalbar-h .evalbar-white {
+  top: 0; bottom: auto; left: 0; right: auto; width: var(--w); height: 100%;
+  transition: width 350ms var(--ease-bar);
+}
+.evalbar.evalbar-h[data-flip] .evalbar-white { left: auto; right: 0; }
+.evalbar.evalbar-h .evalbar-label { display: none; }

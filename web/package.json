@@ -1,0 +1,39 @@
+{
+  "name": "chess-explainer-web",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:browser": "vite --mode browser",
+    "build": "tsc -b && vite build",
+    "build:browser": "tsc -b && vite build --mode browser",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "preview:browser": "vite preview --mode browser",
+    "typecheck": "tsc -b && tsc -p tsconfig.test.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@lichess-org/chessground": "^10.4.2",
+    "chessops": "^0.15.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "onnxruntime-web": "1.31.1",
+    "oxlint": "^1.81.0",
+    "pyodide": "314.0.7",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0",
+    "vitest": "^5.0.3"
+  }
+}

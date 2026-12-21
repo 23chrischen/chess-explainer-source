@@ -1,0 +1,289 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/opsz.css'; /* 'Inter Variable' with wght + opsz axes */
+@import '@lichess-org/chessground/assets/chessground.base.css';
+@import '@lichess-org/chessground/assets/chessground.cburnett.css';
+
+/* `static`: emit every token even when no utility uses it, so inline `var(--color-…)` in components always resolves. */
+@theme static {
+  /* ---------- colour: design.md only (+ documented derived tints) ---------- */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-canvas: #ffffff;
+  --color-ink: #181d26;            /* primary, display type, primary button, surface-dark */
+  --color-ink-active: #0d1218;     /* primary pressed */
+  --color-body: #333840;           /* running text 11.8:1 */
+  --color-muted: #41454d;          /* secondary text 9.6:1 — the only "dimmed" text colour */
+  --color-border-strong: #9297a0;  /* frames, disabled outlines; never text that must be read */
+  --color-hairline: #dddddd;
+  --color-surface-soft: #f8fafc;
+  --color-surface-strong: #e0e2e6;
+  --color-surface-dark: #181d26;
+  --color-surface-dark-elevated: #1d1f25;
+  --color-coral: #aa2d00;
+  --color-forest: #0a2e0e;
+  --color-cream: #f5e9d4;
+  --color-peach: #fcab79;
+  --color-mint: #a8d8c4;
+  --color-yellow: #f4d35e;
+  --color-mustard: #d9a441;
+  --color-link: #1b61c9;
+  --color-link-active: #1a3866;
+  --color-info: #254fad;           /* "Great" only */
+  --color-focus: #458fff;          /* info-border: focus ring, focused input */
+  --color-success: #006400;
+  --color-success-border: #39bf45;
+  /* derived tints (§2.3) */
+  --color-sq-light: #e6e8ec;       /* 75% surface-strong + 25% surface-soft */
+  --color-sq-dark: #a6aab2;        /* 75% border-strong + 25% surface-strong */
+  --color-link-tint: #e8effa;      /* link @10% on white: pressed link / chip */
+
+  /* ---------- type ---------- */
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-*: initial;
+  --text-display-xl: 48px; --text-display-xl--line-height: 52px; --text-display-xl--font-weight: 500; --text-display-xl--letter-spacing: -0.015em;
+  --text-display-lg: 40px; --text-display-lg--line-height: 48px; --text-display-lg--font-weight: 400; --text-display-lg--letter-spacing: -0.01em;
+  --text-display-md: 32px; --text-display-md--line-height: 40px; --text-display-md--font-weight: 400; --text-display-md--letter-spacing: -0.005em;
+  --text-headline:   28px; --text-headline--line-height: 36px;   --text-headline--font-weight: 400;   --text-headline--letter-spacing: -0.005em;
+  --text-title-lg:   24px; --text-title-lg--line-height: 32px;   --text-title-lg--font-weight: 400;   --text-title-lg--letter-spacing: 0.12px;
+  --text-title-md:   20px; --text-title-md--line-height: 28px;   --text-title-md--font-weight: 400;
+  --text-title-sm:   18px; --text-title-sm--line-height: 24px;   --text-title-sm--font-weight: 500;
+  --text-label:      16px; --text-label--line-height: 24px;      --text-label--font-weight: 500;
+  --text-reading:    16px; --text-reading--line-height: 28px;    --text-reading--font-weight: 400;
+  --text-ui:         14px; --text-ui--line-height: 20px;         --text-ui--font-weight: 400;
+  --text-ui-relaxed: 14px; --text-ui-relaxed--line-height: 22px; --text-ui-relaxed--font-weight: 400;
+  --text-caption:    14px; --text-caption--line-height: 20px;    --text-caption--font-weight: 500;    --text-caption--letter-spacing: 0.16px;
+  --text-small:      12px; --text-small--line-height: 16px;      --text-small--font-weight: 400;
+  --text-micro:      12px; --text-micro--line-height: 16px;      --text-micro--font-weight: 500;      --text-micro--letter-spacing: 0.08em; /* always with `uppercase` */
+  --text-coord:      11px; --text-coord--line-height: 12px;      --text-coord--font-weight: 500;
+
+  /* ---------- radius ---------- */
+  --radius-*: initial;
+  --radius-xs: 2px;     /* board, eval bar */
+  --radius-chip: 4px;   /* inline current-move chip only */
+  --radius-sm: 6px;     /* inputs, small buttons, move cells, chips, kbd, graph frame */
+  --radius-md: 10px;    /* bands, cards, callouts */
+  --radius-lg: 12px;    /* primary/secondary 48px buttons, signature bands, start card, preview stage */
+
+  /* ---------- spacing extras (base --spacing stays 4px) ---------- */
+  --spacing-section: 96px;
+  --spacing-page: 48px;
+
+  /* ---------- breakpoints & containers ---------- */
+  --breakpoint-*: initial;
+  --breakpoint-md: 768px;    /* tablet */
+  --breakpoint-lg: 1024px;   /* desktop workspace */
+  --breakpoint-xl: 1200px;
+  --breakpoint-wide: 1344px; /* two-column move list */
+  --container-content: 1280px;
+  --container-reading: 36em;
+  --container-rail: 520px;   /* @rail: key-moment rail visible / overview 2-up at @overview */
+  --container-overview: 560px;
+
+  /* ---------- shadow (popover only) ---------- */
+  --shadow-*: initial;
+  --shadow-popover: 0 8px 24px rgb(24 29 38 / 0.12);
+
+  /* ---------- motion ---------- */
+  --ease-bar: cubic-bezier(0.3, 0.7, 0.3, 1);
+  --animate-live: live-pulse 1.4s ease-in-out infinite;
+  --animate-spin: spin 0.9s linear infinite;
+  @keyframes live-pulse { 50% { opacity: 0.35; } }   /* spin: Tailwind's default keyframes */
+}
+
+/* ======================= base ======================= */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+  body {
+    margin: 0; background: var(--color-canvas); color: var(--color-body);
+    font-family: var(--font-sans); font-optical-sizing: auto; /* ≥ ~32px renders as Inter Display */
+    font-size: 14px; line-height: 20px; -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; }
+  /* Tailwind's preflight resets buttons to the default arrow; restore the hand on everything that acts like a link. */
+  button, [role='button'], [role='tab'], [role='menuitem'], [role='switch'], summary, select,
+  input:is([type='button'], [type='submit'], [type='checkbox'], [type='radio'], [type='range']), label[for] { cursor: pointer; }
+  :is(button, [role='button'], [role='tab'], [role='menuitem'], [role='switch'], select, input):is(:disabled, [aria-disabled='true']) { cursor: default; }
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+}
+
+/* Unlayered so it beats component state rules. On cream / ink / coral / forest / blue surfaces (containers marked
+   .on-color: preview stage, overview band, notices, classics band and cards) the ring gets a 2px white gap
+   (ring 3.17:1 against white). The ring itself is always an outline, so no state rule can cancel it. */
+.focus-gap:focus-visible, .on-color :focus-visible { box-shadow: var(--state-shadow, 0 0 #0000), 0 0 0 2px var(--color-white); }
+
+/* ======================= components ======================= */
+@layer components {
+  /* ---------- buttons (default + pressed; no hover) ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 24px;
+    border-radius: var(--radius-lg); border: 1px solid transparent; font: 500 16px/24px var(--font-sans);
+    white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-primary { background: var(--color-ink); color: var(--color-white); }
+  .btn-primary:active { background: var(--color-ink-active); }
+  .btn-primary:disabled { background: var(--color-surface-strong); color: var(--color-border-strong); cursor: default; }
+  .btn-secondary { background: var(--color-canvas); color: var(--color-ink); border-color: var(--color-hairline); }
+  .btn-secondary:active { background: var(--color-surface-strong); }
+  .btn-secondary[aria-pressed='true'] { background: var(--color-surface-strong); border-color: var(--color-border-strong); }
+  .btn-secondary:disabled { color: var(--color-border-strong); border-color: var(--color-surface-strong); cursor: default; }
+  .btn-sm { height: 36px; padding: 0 14px; border-radius: var(--radius-sm); font-size: 14px; line-height: 20px; }
+  .btn-sm svg { width: 16px; height: 16px; }
+  .icon-btn { width: 40px; height: 40px; flex: none; display: inline-grid; place-items: center; padding: 0;
+    border-radius: 9999px; border: 1px solid var(--color-hairline); background: var(--color-canvas); color: var(--color-ink);
+    cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .icon-btn:active { background: var(--color-surface-strong); }
+  .icon-btn[aria-pressed='true'] { background: var(--color-surface-strong); border-color: var(--color-border-strong); }
+  .icon-btn:disabled { color: var(--color-border-strong); border-color: var(--color-surface-strong); cursor: default; }
+  .icon-btn.lg { width: 48px; height: 48px; } /* touch bottom bar */
+  .kbd { display: inline-block; min-width: 24px; padding: 2px 6px; border-radius: var(--radius-sm);
+    border: 1px solid var(--color-hairline); background: var(--color-canvas); color: var(--color-ink);
+    font: 500 12px/16px var(--font-sans); text-align: center; }
+  .btn-primary .kbd { background: transparent; border-color: rgb(255 255 255 / 0.4); color: rgb(255 255 255 / 0.72); }
+
+  /* ---------- inline move links (§5) ---------- */
+  .mv-run { text-decoration: underline 1px rgb(27 97 201 / 0.4); text-underline-offset: 3px; } /* underlines the spaces of a run */
+  .mv { appearance: none; border: 0; background: transparent; cursor: pointer; white-space: nowrap;
+    font: inherit; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--color-link);
+    padding: 0 2px; margin: 0 -2px; border-radius: var(--radius-chip); /* pad/margin cancel: no gap before punctuation */
+    text-decoration: underline 1px rgb(27 97 201 / 0.4); text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
+  .mv:active { color: var(--color-link-active); background: var(--color-link-tint); }
+  .mv[data-state='trail'] { text-decoration-color: var(--color-link); text-decoration-thickness: 2px; }
+  .mv[aria-current='step'] { background: var(--color-link); color: var(--color-white); text-decoration-color: transparent; }
+  .mv:focus-visible { outline-offset: 1px; }
+  .mv-more { appearance: none; background: transparent; cursor: pointer; font: 500 14px/18px var(--font-sans);
+    color: var(--color-link); border: 1px solid rgb(27 97 201 / 0.4); border-radius: var(--radius-chip); padding: 0 4px; }
+  .mv-more:active { background: var(--color-link-tint); }
+  .mv-self { color: var(--color-ink); font-weight: 500; white-space: nowrap; }
+  .mv-plain { white-space: nowrap; }
+  /* A square named in the text: pointing at it circles it on the board (plan-mark violet). */
+  .sq-name { text-decoration: underline dotted rgb(109 75 179 / 0.6); text-underline-offset: 3px; }
+
+  /* ---------- classification badge (HTML) — colours come from CLASSES (§3) via inline style ---------- */
+  .badge { --size: 18px; width: var(--size); height: var(--size); flex: none; border-radius: 9999px;
+    display: inline-grid; place-items: center; background: var(--b-bg); color: var(--b-fg);
+    font: 700 calc(var(--size) * 0.5)/1 var(--font-sans); letter-spacing: -0.04em; font-variant-numeric: normal;
+    box-shadow: inset 0 0 0 1px rgb(24 29 38 / 0.12), var(--b-ring, 0 0 #0000); }
+  .badge svg { width: 62%; height: 62%; }
+  .badge[data-ring='good'] { box-shadow: inset 0 0 0 1.5px var(--color-success-border), var(--b-ring, 0 0 #0000); }
+  .badge[data-ring='miss'] { box-shadow: inset 0 0 0 2px var(--color-coral), var(--b-ring, 0 0 #0000); }
+  .badge.s12 { --size: 12px; } .badge.s16 { --size: 16px; } .badge.s24 { --size: 24px; }
+  .badge.s28 { --size: 28px; } .badge.s32 { --size: 32px; }
+  .on-fill .badge { --b-ring: 0 0 0 2px var(--color-white); }          /* badge on a filled class band */
+
+  /* ---------- move cells (MoveList / MoveStrip) ---------- */
+  .mcell { display: flex; align-items: center; gap: 4px; min-width: 0; height: 24px; margin: 2px; padding: 0 6px 0 8px;
+    border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-ink); cursor: pointer; text-align: left;
+    font: 500 14px/20px var(--font-sans); font-variant-numeric: tabular-nums; box-shadow: var(--state-shadow, 0 0 #0000); }
+  .mcell > .badge { margin-left: auto; }
+  .mcell:active { background: var(--color-surface-strong); }
+  .mcell[aria-current='true'] { background: var(--color-ink); color: var(--color-white); }
+  .mcell[aria-current='true'] > .badge { --b-ring: 0 0 0 1.5px var(--color-white); }
+  .mcell[data-anchor] { background: var(--color-canvas); color: var(--color-ink); --state-shadow: inset 0 0 0 1.5px var(--color-ink); }
+  .mcell[data-pending] { color: var(--color-muted); font-weight: 400; }
+  .mcell[data-pending]::after { content: ''; flex: none; width: 8px; height: 8px; margin-left: auto; border-radius: 9999px;
+    box-shadow: inset 0 0 0 1.5px var(--color-border-strong); }                     /* non-colour pending marker */
+  .mcell[data-analysing]::after { content: ''; flex: none; width: 12px; height: 12px; margin-left: auto; border-radius: 9999px;
+    border: 2px solid var(--color-surface-strong); border-top-color: var(--color-ink); animation: var(--animate-spin); }
+  .move-strip .mcell { height: 32px; margin: 0; }                                     /* 36px on mobile */
+
+  /* ---------- chips: key-moment rail ---------- */
+  .chip { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 32px; padding: 0 10px 0 6px;
+    border: 1px solid var(--color-hairline); border-radius: var(--radius-sm); background: var(--color-canvas); color: var(--color-ink);
+    font: 500 14px/20px var(--font-sans); font-variant-numeric: tabular-nums; cursor: pointer; box-shadow: var(--state-shadow, 0 0 #0000); }
+  .chip:active { background: var(--color-surface-strong); }
+  .chip[aria-current='true'] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-white); }
+  .chip[aria-current='true'] > .badge { --b-ring: 0 0 0 1.5px var(--color-white); }
+  .chip[data-anchor] { border-color: var(--color-ink); --state-shadow: inset 0 0 0 0.5px var(--color-ink); }
+  .chip:disabled { color: var(--color-muted); cursor: default; }
+
+  /* ---------- line chips: preview strip ---------- */
+  .lchip { flex: none; height: 32px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--radius-sm);
+    background: transparent; color: var(--color-ink); cursor: pointer; white-space: nowrap;
+    font: 500 14px/20px var(--font-sans); font-variant-numeric: tabular-nums; }
+  .lchip[data-ahead] { color: var(--color-muted); font-weight: 400; }
+  .lchip[data-start] { color: var(--color-muted); border: 1px dashed var(--color-border-strong); }
+  .lchip:active { background: var(--color-link-tint); }
+  .lchip[aria-current='step'] { background: var(--color-link); border-color: var(--color-link); color: var(--color-white); }
+  .strip-flag { flex: none; padding-left: 8px; font: 500 12px/16px var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-coral); }
+  .strip-flag[data-kind='stalemate'] { color: var(--color-ink); }
+
+  /* ---------- inner scroll areas: fade + hairline hint ---------- */
+  /* position: relative keeps absolutely positioned children (the sr-only text in tables) inside the clip.
+     overflow-x: hidden: a vertical scroller never scrolls sideways. Without it, overflow-y: auto turns x to auto too,
+     and a hidden tag tooltip or a move link's 2px padding at a line end let the text slide left. */
+  .scroll-y { position: relative; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--color-surface-strong) transparent;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-t, 0px), #000 calc(100% - var(--fade-b, 0px)), transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-t, 0px), #000 calc(100% - var(--fade-b, 0px)), transparent 100%); }
+  .scroll-x { position: relative; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%); }
+  .scroll-x::-webkit-scrollbar { display: none; }
+  [data-fade-top] { --fade-t: 24px; } [data-fade-bottom] { --fade-b: 24px; }
+  [data-fade-left] { --fade-l: 24px; } [data-fade-right] { --fade-r: 24px; }
+}
+
+/* ======================= board (chessground) ======================= */
+:root { /* one definition of the squares for chessground and the static mini boards */
+  --board-squares: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23a6aab2' d='M1 0h1v1h-1zM3 0h1v1h-1zM5 0h1v1h-1zM7 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1z'/%3E%3C/svg%3E");
+}
+.board-frame { position: relative; width: var(--board); height: var(--board); flex: none;
+  box-shadow: 0 0 0 1px var(--color-border-strong); border-radius: var(--radius-xs); }
+.board-frame .cg-wrap { width: 100%; height: 100%; }
+cg-board {
+  background-color: #e6e8ec;            /* light squares = --color-sq-light */
+  background-image: var(--board-squares); /* dark squares #a6aab2 = --color-sq-dark (8×8 SVG, a8 light) */
+  border-radius: var(--radius-xs);
+}
+cg-board square.last-move { background-color: rgb(244 211 94 / 0.62); }            /* yellow — the game */
+.is-preview cg-board square.last-move { background-color: rgb(27 97 201 / 0.30); } /* link blue — "came from a link" */
+/* picking up a piece, as on Lichess: the square it left, a dot on each empty square it can go to, a ring on each
+   piece it can take, and a tint on the target under the pointer */
+cg-board square.selected { background-color: rgb(20 85 30 / 0.50); }
+cg-board square.move-dest { background: radial-gradient(rgb(20 85 30 / 0.50) 19%, rgb(0 0 0 / 0) 20%); }
+cg-board square.move-dest.oc { background: radial-gradient(transparent 0%, transparent 79%, rgb(20 85 0 / 0.30) 80%); }
+@media (hover: hover) {
+  cg-board square.move-dest:hover { background: rgb(20 85 30 / 0.30); }
+}
+cg-board square.check { background-color: rgb(170 45 0 / 0.30); box-shadow: inset 0 0 0 4px rgb(170 45 0 / 0.90); }
+.cg-wrap .cg-shapes { opacity: 1; }                       /* each brush carries its own opacity */
+.cg-wrap coords { font: 500 11px/1 var(--font-sans); opacity: 1; }
+.cg-wrap coords coord.coord-light { color: var(--color-muted); } /* on light squares 7.8:1 */
+.cg-wrap coords coord.coord-dark  { color: var(--color-ink); }   /* on dark squares 7.3:1 */
+.cg-wrap coords.ranks.left { left: 3px; top: 3px; width: 12px; align-items: flex-start; } /* requires ranksPosition:'left' */
+.cg-wrap coords.ranks coord { transform: none; }
+.cg-wrap coords.files { left: 0; bottom: 3px; height: 12px; text-transform: lowercase; }
+.cg-wrap coords.files coord { text-align: right; padding-right: 3px; }
+
+/* static mini board (Home classics; no chessground instance) */
+.mini-board { position: relative; width: 100%; aspect-ratio: 1; border-radius: var(--radius-xs); overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(24 29 38 / 0.16); background-color: #e6e8ec; background-size: 100% 100%;
+  background-image: var(--board-squares); }
+.mini-board .badge { position: absolute; } /* --size (px) = round(0.045 × measured board width); left/top inline (§4.5) */
+.mini-board piece { left: calc(var(--f) * 12.5%); top: calc(var(--r) * 12.5%); } /* .cg-wrap piece base CSS gives 12.5% size */
+.mini-board .lm { position: absolute; width: 12.5%; height: 12.5%; left: calc(var(--f) * 12.5%); top: calc(var(--r) * 12.5%); background: rgb(244 211 94 / 0.62); }
+
+/* ======================= eval bar ======================= */
+.evalbar { position: relative; flex: none; width: 20px; height: var(--board); overflow: hidden;
+  border-radius: var(--radius-xs); background: var(--color-ink); }
+.evalbar::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(24 29 38 / 0.28); }
+.evalbar-white { position: absolute; left: 0; right: 0; bottom: 0; height: var(--w); background: var(--color-canvas);
+  transition: height 350ms var(--ease-bar); }
+.evalbar[data-flip] .evalbar-white { top: 0; bottom: auto; }
+.evalbar-label { position: absolute; left: 0; right: 0; text-align: center; font: 500 11px/12px var(--font-sans);
+  letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.evalbar-label[data-on='white'] { color: var(--color-ink); }   /* sits 4px from White's end */
+.evalbar-label[data-on='black'] { color: var(--color-white); } /* sits 4px from Black's end */
+.evalbar[data-neutral] { background: var(--color-surface-strong); }
+.evalbar[data-neutral] .evalbar-white, .evalbar[data-neutral] .evalbar-label { display: none; }
+
+/* ======================= preview stage ======================= */
+.stage { border-radius: var(--radius-lg); transition: background-color 200ms, box-shadow 200ms; }
+.stage[data-preview] { background: var(--color-cream); box-shadow: 0 0 0 12px var(--color-cream); } /* spread, not padding */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

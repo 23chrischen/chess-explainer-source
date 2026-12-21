@@ -1,0 +1,98 @@
+[
+ {
+  "id": "opera",
+  "title": "The Opera Game",
+  "place": "Paris, 1858",
+  "blurb": "Morphy develops with tempo, sacrifices, and mates with his last two pieces.",
+  "white": "Paul Morphy",
+  "black": "Duke Karl / Count Isouard",
+  "result": "1-0",
+  "moves": 33,
+  "opening": "Philidor Defense",
+  "feature": {
+   "ply": 19,
+   "ref": "10.Nxb5",
+   "fen": "rn2kb1r/p3qppp/2p2n2/1N2p1B1/2B1P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 10",
+   "lastMove": [
+    "c3",
+    "b5"
+   ],
+   "classification": "brilliant",
+   "short": "White sacrifices the knight on b5 — and it works.",
+   "symbol": "!!",
+   "tone": "peach"
+  }
+ },
+ {
+  "id": "immortal",
+  "title": "The Immortal Game",
+  "place": "London, 1851",
+  "blurb": "Anderssen gives up both rooks and his queen to mate with three minor pieces.",
+  "white": "Adolf Anderssen",
+  "black": "Lionel Kieseritzky",
+  "result": "1-0",
+  "moves": 45,
+  "opening": "King's Gambit Accepted: Bishop's Gambit, Bryan Countergambit",
+  "feature": {
+   "ply": 45,
+   "ref": "23.Be7#",
+   "fen": "r1bk3r/p2pBpNp/n4n2/1p1NP2P/6P1/3P4/P1P1K3/q5b1 b - - 1 23",
+   "lastMove": [
+    "d6",
+    "e7"
+   ],
+   "classification": "best",
+   "short": "Checkmate.",
+   "symbol": "",
+   "tone": "mint"
+  }
+ },
+ {
+  "id": "evergreen",
+  "title": "The Evergreen Game",
+  "place": "Berlin, 1852",
+  "blurb": "A quiet-looking position turns into a cascade of sacrifices against the king.",
+  "white": "Adolf Anderssen",
+  "black": "Jean Dufresne",
+  "result": "1-0",
+  "moves": 47,
+  "opening": "Italian Game: Evans Gambit, Dufresne Defense",
+  "feature": {
+   "ply": 41,
+   "ref": "21.Qxd7+",
+   "fen": "1r2k1r1/pbpQnp1p/1b3P2/8/8/B1PB1q2/P4PPP/3R2K1 b - - 0 21",
+   "lastMove": [
+    "a4",
+    "d7"
+   ],
+   "classification": "brilliant",
+   "short": "White sacrifices the queen to force mate in 4.",
+   "symbol": "!!",
+   "tone": "yellow"
+  }
+ },
+ {
+  "id": "century",
+  "title": "The Game of the Century",
+  "place": "New York, 1956",
+  "blurb": "Thirteen-year-old Fischer leaves his queen en prise and wins with a windmill.",
+  "white": "Donald Byrne",
+  "black": "Robert James Fischer",
+  "result": "0-1",
+  "moves": 82,
+  "opening": "English Opening: Anglo-Indian Defense, King's Indian Formation",
+  "feature": {
+   "ply": 22,
+   "ref": "11...Na4",
+   "fen": "r2q1rk1/pp2ppbp/2p2np1/2Q3B1/n2PP1b1/2N2N2/PP3PPP/3RKB1R w K - 7 12",
+   "lastMove": [
+    "b6",
+    "a4"
+   ],
+   "classification": "brilliant",
+   "short": "Black sacrifices the knight on a4 — and it works.",
+   "symbol": "!!",
+   "tone": "cream"
+  }
+ }
+]

@@ -1,0 +1,90 @@
+/* Review layout (spec §6). The Review page sets `data-mode` on `.review`, `.workspace` and `.panel`; the sizes are all
+   here. `--board` is the board's edge: the stage, the eval bar and the plates read it.
+
+   ≥ 1024  the workspace is exactly as tall as the stage and fits the viewport: only inner areas scroll.
+   < 1024  the page scrolls; the panel's children become cells of the workspace grid (`display: contents`). */
+
+.review { --nav-h: 64px; --page-x: 16px; container-type: inline-size; container-name: review;
+  /* Widths are measured on `.review` (100cqw), not the viewport: a classic scrollbar takes 15px off the page and 100vw
+     does not know. Lengths are floats (100vw at 820px is 819.99994px), and round(down) would drop a whole 8px step at
+     an exact multiple. */
+  --eps: 0.01px; display: flex; flex-direction: column; min-height: 100dvh; overflow-x: clip;
+  background: var(--color-canvas); }
+.workspace { --stage-chrome: 152px; /* plates 2×32 + 3×8 gaps + controls 64 */ flex: 1 0 auto; display: grid; min-width: 0; }
+.panel { min-width: 0; }
+#stage { scroll-margin-top: 0; }
+
+/* The tablet move list scrolls inside a cell the stage sizes. */
+.p-list-box { position: relative; min-height: 0; }
+
+/* ======================= wide: ≥ 1344 ======================= */
+@media (min-width: 1344px) {
+  .review { --page-x: max(48px, calc((100cqw - 1280px) / 2)); }
+  .workspace {
+    --pad-y: 24px; --gap: 40px;
+    --board: max(360px, round(down, min(720px,
+      calc(100dvh - var(--nav-h) - 2 * var(--pad-y) - var(--stage-chrome) + var(--eps)),
+      calc(min(1280px, 100cqw - 96px) - 704px + var(--eps))), 8px)); /* 704 = 28 eval + 40 gap + 420 card + 16 + 200 list */
+  }
+  .panel { grid-template-areas: 'index index' 'card list'; grid-template-columns: minmax(420px, 1fr) 200px;
+    grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
+  /* At the overview the card and the list give way to one wide column. */
+  .workspace[data-overview] .panel { grid-template-areas: 'index index' 'card card'; }
+  .workspace[data-overview] .p-list { display: none; }
+}
+
+/* ======================= desktop: 1024 – 1343 ======================= */
+@media (min-width: 1024px) and (max-width: 1343.98px) {
+  .review { --page-x: 32px; }
+  .workspace {
+    --pad-y: 16px; --gap: 32px;
+    --board: max(360px, round(down, min(720px,
+      calc(100dvh - var(--nav-h) - 2 * var(--pad-y) - var(--stage-chrome) + var(--eps)),
+      calc(100cqw - 528px + var(--eps))), 8px)); /* 528 = 64 page + 28 eval + 32 gap + 404 reader */
+  }
+  .panel { grid-template-areas: 'index' 'list' 'card'; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr); row-gap: 12px; }
+}
+
+/* The fixed workspace: one row exactly as tall as the stage; the panel fills it. */
+@media (min-width: 1024px) {
+  .workspace { grid-template-columns: calc(var(--board) + 28px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+    column-gap: var(--gap); padding: var(--pad-y) var(--page-x);
+    height: calc(var(--board) + var(--stage-chrome) + 2 * var(--pad-y)); flex: none; }
+  .panel { display: grid; container-type: inline-size; container-name: panel; min-height: 0; }
+  .p-index { grid-area: index; }
+  .p-list { grid-area: list; min-height: 0; }
+  .p-card { grid-area: card; min-height: 0; min-width: 0; }
+  .stage { align-self: start; }
+}
+
+/* ======================= tablet: 768 – 1023 ======================= */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .review { --page-x: 24px; }
+  .workspace {
+    --board: round(down, min(640px, calc(100cqw - 300px + var(--eps))), 8px);
+    grid-template-columns: calc(var(--board) + 28px) minmax(200px, 1fr); column-gap: 24px; row-gap: 16px;
+    grid-template-areas: 'stage list' 'card card' 'rail rail' 'index index';
+    align-content: start; padding: 16px var(--page-x) 24px;
+  }
+}
+
+/* ======================= mobile: < 768 ======================= */
+@media (max-width: 767.98px) {
+  .workspace {
+    --board: round(down, min(100cqw + var(--eps), 560px), 8px);
+    grid-template-columns: minmax(0, 1fr); align-content: start; padding: 0 0 24px;
+    grid-template-areas: 'stage' 'list' 'card' 'rail' 'index';
+  }
+  .p-card, .p-rail, .p-index { margin: 16px 16px 0; }
+}
+
+/* Touch layouts: the panel's children are cells of the workspace grid. */
+@media (max-width: 1023.98px) {
+  .panel { display: contents; }
+  .workspace > .stage { grid-area: stage; }
+  .p-index { grid-area: index; }
+  .p-list { grid-area: list; }
+  .p-card { grid-area: card; min-width: 0; }
+  .p-rail { grid-area: rail; }
+}

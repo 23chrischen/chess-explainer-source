@@ -1,0 +1,135 @@
+{
+ "_note": "Expected ratings on the human model's scale (Lichess blitz). Shared by tests/test_ratings.py and web/src/lib/ratings.test.ts so the Python and TypeScript conversions agree.",
+ "cases": [
+  {
+   "rating": 400,
+   "pool": "chesscom_rapid",
+   "model": 738
+  },
+  {
+   "rating": 1000,
+   "pool": "chesscom_rapid",
+   "model": 1221
+  },
+  {
+   "rating": 1450,
+   "pool": "chesscom_rapid",
+   "model": 1581
+  },
+  {
+   "rating": 1500,
+   "pool": "chesscom_rapid",
+   "model": 1623
+  },
+  {
+   "rating": 2000,
+   "pool": "chesscom_rapid",
+   "model": 2086
+  },
+  {
+   "rating": 2600,
+   "pool": "chesscom_rapid",
+   "model": 2600
+  },
+  {
+   "rating": 800,
+   "pool": "chesscom_blitz",
+   "model": 1290
+  },
+  {
+   "rating": 1500,
+   "pool": "chesscom_blitz",
+   "model": 1755
+  },
+  {
+   "rating": 2200,
+   "pool": "chesscom_blitz",
+   "model": 2210
+  },
+  {
+   "rating": 1500,
+   "pool": "chesscom_bullet",
+   "model": 1791
+  },
+  {
+   "rating": 1200,
+   "pool": "chesscom_daily",
+   "model": 1383
+  },
+  {
+   "rating": 1500,
+   "pool": "lichess_blitz",
+   "model": 1500
+  },
+  {
+   "rating": 3000,
+   "pool": "lichess_blitz",
+   "model": 2600
+  },
+  {
+   "rating": 1500,
+   "pool": "lichess_rapid",
+   "model": 1301
+  },
+  {
+   "rating": 1900,
+   "pool": "lichess_rapid",
+   "model": 1749
+  },
+  {
+   "rating": 1735,
+   "pool": "lichess_bullet",
+   "model": 1755
+  },
+  {
+   "rating": 1900,
+   "pool": "lichess_classical",
+   "model": 1755
+  },
+  {
+   "rating": 1400,
+   "pool": "fide",
+   "model": 1378
+  },
+  {
+   "rating": 1800,
+   "pool": "fide",
+   "model": 1842
+  },
+  {
+   "rating": 2200,
+   "pool": "fide",
+   "model": 2358
+  },
+  {
+   "rating": 1500,
+   "pool": "uscf",
+   "model": 1647
+  },
+  {
+   "rating": 2000,
+   "pool": "uscf",
+   "model": 2199
+  },
+  {
+   "rating": 1600,
+   "pool": "ecf",
+   "model": 1548
+  },
+  {
+   "rating": 2000,
+   "pool": "ecf",
+   "model": 2121
+  },
+  {
+   "rating": 1234,
+   "pool": "other",
+   "model": 1234
+  },
+  {
+   "rating": 100,
+   "pool": "other",
+   "model": 600
+  }
+ ]
+}
