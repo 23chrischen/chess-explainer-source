@@ -65,6 +65,14 @@ def non_pawn_material(board: chess.Board, color: Optional[chess.Color] = None) -
     )
 
 
+def captured_square(board: chess.Board, move: chess.Move) -> int:
+    """The square of the piece ``move`` captures: the target square, except
+    en passant, where the pawn taken stands beside it (exf6 takes on f5)."""
+    if board.is_en_passant(move):
+        return chess.square(chess.square_file(move.to_square), chess.square_rank(move.from_square))
+    return move.to_square
+
+
 def captured_piece_type(board: chess.Board, move: chess.Move) -> Optional[int]:
     """The type of piece ``move`` captures in ``board`` (None if not a capture)."""
     if board.is_en_passant(move):

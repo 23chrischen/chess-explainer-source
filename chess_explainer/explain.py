@@ -30,6 +30,7 @@ from .board_tools import (
     balance,
     capture_gain,
     captured_piece_type,
+    captured_square,
     en_prise,
     is_defended,
     relative_rank,
@@ -1045,6 +1046,9 @@ class _MoveExplainer:
                 return [fork]
             what = ex.describe() or f"wins {a_or_an(victim_word)}"
             why = self._why_capture_wins()
+            if why.startswith(" — it was attacked") and victim_word not in what:
+                # 14.Nxe4 "wins a pawn — it was attacked twice": "it" is the knight, not the pawn.
+                why = why.replace(" — it was", f" — {piece_at(self.board, move.to_square)} was", 1)
             self.tag("wins-material")
             kept = outcome.material_by(LONG) >= min(1, ex.net) and outcome.material_by(LONG) >= ex.net - 2
             regain, after_regain = self._first_opponent_capture()
@@ -1749,7 +1753,10 @@ class _MoveExplainer:
             reasons += self._pawn_reasons()
         if pt == chess.ROOK and not board.is_castling(move) and not self.captured:
             reasons += self._rook_reasons()
-        if pt in (chess.KNIGHT, chess.BISHOP) and self.phase != "opening" and is_outpost(after, move.to_square, me):
+        # 19.Ne5+ Nxe5 / 16...Nc4 17.Bxc4: a square the piece is taken on at once is no outpost.
+        taken_at_once = len(self.outcome.moves) > 1 and self.outcome.moves[1].to_square == move.to_square
+        if (pt in (chess.KNIGHT, chess.BISHOP) and self.phase != "opening" and is_outpost(after, move.to_square, me)
+                and not taken_at_once):
             self.tag("outpost")
             sq = chess.square_name(move.to_square)
             reasons.append(Reason(
@@ -2548,15 +2555,22 @@ class _MoveExplainer:
         board, move = self.board, self.move
         reasons = []
         undeveloped = len(undeveloped_minors(board, self.me))
-        if self.piece_type == chess.QUEEN and undeveloped >= 2 and not board.is_capture(move):
+        # 6...Qf6? when 6...Qg5 was better: the note would blame what the better move does too.
+        best = self.ctx.best_move
+        best_type = board.piece_type_at(best.from_square) if best is not None else None
+        if self.piece_type == chess.QUEEN and undeveloped >= 2 and not board.is_capture(move) and best_type != chess.QUEEN:
             reasons.append(Reason("early-queen", P_MINOR, "Bringing the queen out early can cost time.",
                                   "Developing the queen before the minor pieces lets the opponent gain time by attacking it."))
         escaping = self.faced is not None and self.faced.move.to_square == move.from_square
+        best_moves_again = (best is not None and best_type in (chess.KNIGHT, chess.BISHOP)
+                            and not is_development(board, best) and not board.is_capture(best))
         if (self.piece_type in (chess.KNIGHT, chess.BISHOP) and not is_development(board, move)
-                and undeveloped >= 2 and not board.is_capture(move) and not escaping and not board.is_check()):
+                and undeveloped >= 2 and not board.is_capture(move) and not escaping and not board.is_check()
+                and not best_moves_again):
             reasons.append(Reason("same-piece-twice", P_MINOR, "Moving the same piece twice in the opening costs time.",
                                   "In the opening every tempo counts: moving a developed piece again while others are still at home slows development."))
-        if self.piece_type == chess.KNIGHT and chess.square_file(move.to_square) in (0, 7):
+        best_on_rim = best is not None and best_type == chess.KNIGHT and chess.square_file(best.to_square) in (0, 7)
+        if self.piece_type == chess.KNIGHT and chess.square_file(move.to_square) in (0, 7) and not best_on_rim:
             reasons.append(Reason("rim-knight", P_MINOR, "A knight on the rim is dim.",
                                   "On the edge of the board the knight controls far fewer squares than in the center."))
         purposeful = bool({"prophylaxis", "pawn-break", "prepares-fianchetto", "threat", "luft"} & set(self.tags))
@@ -3090,7 +3104,9 @@ class _MoveExplainer:
             if (run is not None and not run.queens and self.best_outcome is not None
                     and max(self.best_outcome.material_by(QUICK), self.best_outcome.material_by(LONG)) >= 2):
                 run = None  # the missed move wins a piece first
-            if run is not None and not mine_anyway:
+            # 26...Bxd4?? gives the bishop for a pawn: say that, not "misses 26...Bh6, after which the c-pawn runs".
+            loses_piece = min(self.outcome.material_by(QUICK), self.outcome.material_by(LONG)) <= -2
+            if run is not None and not mine_anyway and not loses_piece:
                 full = play_line(self.board, list(best.pv), self.me, max_plies=run.plies)
                 best_ref = move_ref(self.board, best.move)
                 pawn = f"{self.v.poss(self.me)} {run.name[4:]}"
@@ -3261,10 +3277,14 @@ class _MoveExplainer:
         # ... and only if the line keeps it: 24...Nxd3 takes the queen, 25.Rxd5 takes ours back.
         # 22.Nxc7+ "wins the pawn on c7" is not the point when 23...Kxc7 takes the knight back.
         taken_back = any(m.to_square == best_move.to_square for m in best.moves[1:5:2])
+        # 22.Nxd6+ takes a pawn but the line wins a rook: "winning the pawn on d6" undersells it.
         if (captured and not motif and see(self.board, best_move) >= value(captured) and target >= value(captured) - 1
-                and not taken_back):
-            victim = piece_at(self.board, best_move.to_square)
-            why = ", which was unprotected" if not is_defended(self.board, best_move.to_square) else ""
+                and target <= value(captured) + 1 and not taken_back):
+            victim_sq = captured_square(self.board, best_move)
+            victim = piece_at(self.board, victim_sq)
+            if self.board.is_en_passant(best_move):
+                victim += " en passant"  # 25.gxf6 takes the pawn on f5, not "the f6-square"
+            why = ", which was unprotected" if not is_defended(self.board, victim_sq) else ""
             long = f"{best_ref} would have won {victim}{why}"
             if plies > 1:
                 long += f" ({best.text(plies=plies)})"
@@ -3358,8 +3378,12 @@ class _MoveExplainer:
         clauses = [c for c in self._cached_refutation_clauses(r) if not c.startswith(_STATIC_REFUTATION)]
         if self.after.is_capture(r) and see(self.after, r) >= 1 and not self._trades_back(r):
             # 34.Rxa5 "takes the open a-file": say first that it wins the pawn.
-            won = PIECE_NAMES[self.after.piece_type_at(r.to_square)]
-            clauses = [f"wins {a_or_an(won)}"] + [c for c in clauses if not c.startswith(("takes the", "wins"))]
+            taken = self.after.piece_type_at(r.to_square)
+            net = see(self.after, r)
+            # 14.Bxe4 dxe4 15.Nxe4 takes a knight but nets a pawn: not "wins a knight".
+            won = (a_or_an(PIECE_NAMES[taken]) if net >= value(taken) - 1
+                   else "a pawn" if net == 1 else "material")
+            clauses = [f"wins {won}"] + [c for c in clauses if not c.startswith(("takes the", "wins"))]
         shut = self._shut_in_by(r)
         if shut:
             clauses.insert(0, shut)
@@ -3675,7 +3699,7 @@ class _MoveExplainer:
                 # Only say where the game stands when this move changed the verdict.
                 if eval_band(ctx.eval_before) != eval_band(ctx.eval_after):
                     parts.append(f"Now {describe_eval(ctx.eval_after, self.v)}.")
-        long = _compose(parts, self.ref)
+        long = _drop_repeated_check(_compose(parts, self.ref))
         shown = [primary] + [r for r in reasons[1:] if r.long and r.long in parts]
         shapes = board_shapes(shown)
         human_line, human_line_uci, human_note = self._human_line()
@@ -4357,7 +4381,8 @@ def _purpose_clauses(
             # 24.Nxd5 takes the queen but 24...Nxd3 takes ours back: describe what is kept,
             # not "wins the queen for a knight".
             first, soon = outcome.material_by(quick), outcome.material_by(QUICK)
-            target = first if soon >= first - 3 else max(1, min(kept, soon))
+            # 14.Bxe4 dxe4 15.Ne5 ... 16.Nxe4 takes a knight but keeps a pawn: "wins a pawn", not "a knight".
+            target = first if soon >= max(first - 3, first // 2 + 1) else max(1, min(kept, soon))
             plies, needs_settle = outcome.decisive(target)
             gained, lost = outcome.transaction(plies, needs_settle)
             what = outcome.describe(plies, needs_settle)
@@ -4714,6 +4739,16 @@ def _file_arrow(board: chess.Board, square: int, color: chess.Color) -> list[dic
     """An arrow up the file from ``square``, as far as the piece there sees."""
     end = file_run(board, square, color)
     return [arrow(square, end)] if end is not None else []
+
+
+def _drop_repeated_check(text: str) -> str:
+    """"25.Rxa7+ gives check, which only delays 25...Qxc3 ... It gives check.":
+    the second mention adds nothing."""
+    tail = " It gives check."
+    idx = text.find(tail)
+    if idx > 0 and ("gives check" in text[:idx] or "with a check" in text[:idx]):
+        return text[:idx] + text[idx + len(tail):]
+    return text
 
 
 def _dedupe(reasons: Iterable[Reason]) -> list[Reason]:

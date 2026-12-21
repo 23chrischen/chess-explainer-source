@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING, Callable, Optional, Sequence
 
 import chess
 
-from .board_tools import captured_piece_type, en_prise, forced_turn, see, value
+from .board_tools import balance, captured_piece_type, en_prise, forced_turn, see, value
 from .lines import QUICK, play_line
 from .scoring import expected_score
 
@@ -198,6 +198,22 @@ def _has_safe_move(board: chess.Board, square: int) -> bool:
     return False
 
 
+def won_straight_back(ctx: "PlyContext", square: int) -> bool:
+    """Does the engine's reply take the offered piece on ``square``, with the
+    mover level again (or better) on its very next move, and staying so?
+    Then the piece only went for a moment (16...Ne5 17.dxe5 Rxd3): no
+    sacrifice.  Material that comes back later, after more play, still
+    counts as one (13.Rxd7!! Rxd7 14.Rd1 in the Opera Game)."""
+    reply = ctx.reply_line
+    if reply is None or reply.move is None or reply.move.to_square != square or not ctx.after.is_capture(reply.move):
+        return False
+    me = ctx.board.turn
+    outcome = play_line(ctx.after, list(reply.pv), me, max_plies=4)
+    start = balance(ctx.board, me)
+    return len(outcome.moves) >= 2 and all(balance(outcome.board_at(j), me) >= start
+                                           for j in range(2, len(outcome.moves) + 1))
+
+
 def own_previous_board(ctx: "PlyContext") -> Optional[chess.Board]:
     """The position right after the mover's previous move (opponent to move)."""
     if ctx.prev is None or ctx.prev.prev is None:
@@ -306,6 +322,8 @@ def _special(ctx: "PlyContext", t: Thresholds) -> Optional[str]:
     second = _second_best_expected(ctx)
 
     sac = find_sacrifice(board, move, own_previous_board(ctx)) if ctx.lost_anyway is None else None
+    if sac is not None and won_straight_back(ctx, sac.square):
+        sac = None  # 16...Ne5 17.dxe5 Rxd3: the knight is won straight back, no sacrifice
     if (sac is not None and ctx.e_played >= 0.45 and not is_recapture(ctx)
             and (second is None or second < t.trivially_winning)):
         return "brilliant"
