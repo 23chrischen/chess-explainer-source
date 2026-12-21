@@ -339,6 +339,12 @@ def _describe_with_promotion(gained: Sequence[int], lost: Sequence[int], promote
         name = PIECE_NAMES[promoted]
         base = f"promotes to {'an' if name[0] in 'aeiou' else 'a'} {name}"
         rest = describe_transaction(gained, lost)
+        # 44.a7 Bxc5 45.a8=Q+: "promotes to a queen and loses a knight" reads as two outcomes (and the
+        # second verb stays unconjugated in "threatening to promote ... and loses"). Say what it costs.
+        if rest and rest.startswith("loses "):
+            return f"{base} for {rest[len('loses '):]}"
+        if rest and rest.startswith("gives up "):
+            return f"{base}, giving up {rest[len('gives up '):]}"
         return f"{base} and {rest}" if rest else base
     return describe_transaction(gained, lost)
 

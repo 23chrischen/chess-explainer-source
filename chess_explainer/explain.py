@@ -39,7 +39,7 @@ from .board_tools import (
     value,
     with_turn,
 )
-from .classify import LABELS, NEGATIVE, find_sacrifice, is_recapture, own_previous_board
+from .classify import LABELS, NEGATIVE, find_sacrifice, is_recapture, own_previous_board, takes_pawn_about_to_queen
 from .engine import Engine, EngineLine, position_key
 from .episodes import level_word, rank
 from .language import Voice, a_or_an, capitalize, describe_eval, join_list, piece_at, sentence, short_piece_at
@@ -414,8 +414,8 @@ class _MoveExplainer:
         self.faced = make_threat(self.board, ctx.faced_threat, self.opp, 1.0 - ctx.e_best)
         self.sacrifice = find_sacrifice(ctx.board, ctx.move, own_previous_board(ctx))
         self.lost_anyway = ctx.lost_anyway  # a "sacrifice" that was no choice
-        if self.lost_anyway is not None:
-            self.sacrifice = None
+        if self.lost_anyway is not None or takes_pawn_about_to_queen(ctx.board, ctx.move):
+            self.sacrifice = None  # 52.Nxf2 Bxf2: a piece for a pawn that was about to queen is no sacrifice
         played = ctx.played_score
         self.mating = played.is_mate() and played.mate() > 0
         self.being_mated = played.is_mate() and played.mate() < 0
@@ -608,6 +608,7 @@ class _MoveExplainer:
                 return [lost]
         reasons += self._mating_attack_reasons()
         reasons += self._sacrifice_reasons()
+        reasons += self._stops_promotion_reasons()
         reasons += self._pawn_run_good_reasons()
         reasons += self._material_reasons()
         reasons += self._defense_reasons()
@@ -892,6 +893,19 @@ class _MoveExplainer:
         if e >= 1.0 - SAC_FAVORS:
             return f"keeps the game level ({format_score(line.score)})"
         return f"still leaves {self.side(self.opp)} better ({format_score(line.score)})"
+
+    def _stops_promotion_reasons(self) -> list[Reason]:
+        """52.Nxf2 Bxf2: the piece goes for a pawn one step from queening.
+        That is the point of the move, not a sacrifice or a quiet move."""
+        if not takes_pawn_about_to_queen(self.board, self.move) or see(self.board, self.move) >= 0:
+            return []
+        self.tag("defense")  # the existing "Defense" chip: it stops a new queen
+        file = chess.FILE_NAMES[chess.square_file(self.move.to_square)]
+        piece = PIECE_NAMES[self.piece_type]
+        return [Reason("stops-promotion", P_DEFENSE + 2,
+                       sentence(self.say("gives up", f"the {piece} for the {file}-pawn, which was about to queen")),
+                       sentence(f"{self.ref} gives up the {piece} for the pawn on "
+                                f"{chess.square_name(self.move.to_square)}: it was one step from queening"))]
 
     def _sacrifice_verdict(self, take: Optional[chess.Move]) -> Optional[str]:
         """" — and it works" only when taking the piece is no good for the taker."""
@@ -1395,6 +1409,12 @@ class _MoveExplainer:
         self.tag("counterattack")
         target = piece_at(t.board, t.move.to_square) if t.board.piece_at(t.move.to_square) else ""
         lead = f"ignores the attack on {target}" if target else f"ignores the threat of {t.ref()}"
+        # 21...e4 hits the queen on d3: that is the point, the ignored 22.Nxc7 comes second.
+        queens = [q for q in self.after.pieces(chess.QUEEN, self.opp)
+                  if q in self.after.attacks(self.move.to_square) and q not in self.board.attackers(self.me, q)]
+        if queens and threatened != chess.QUEEN and self.piece_type != chess.QUEEN:
+            second = self.verb(self.me, "ignores", "ignore") + lead[len("ignores"):]
+            lead = f"attacks {piece_at(self.after, queens[0])} and {second}"
         verdict = "would backfire" if what.startswith(("walks", "backfires")) else "doesn't pay"
         guarded = self._newly_guarded_victim(t)
         if guarded:
@@ -1756,7 +1776,7 @@ class _MoveExplainer:
         # 19.Ne5+ Nxe5 / 16...Nc4 17.Bxc4: a square the piece is taken on at once is no outpost.
         taken_at_once = len(self.outcome.moves) > 1 and self.outcome.moves[1].to_square == move.to_square
         if (pt in (chess.KNIGHT, chess.BISHOP) and self.phase != "opening" and is_outpost(after, move.to_square, me)
-                and not taken_at_once):
+                and not taken_at_once and _has_pieces(after, self.opp)):
             self.tag("outpost")
             sq = chess.square_name(move.to_square)
             reasons.append(Reason(
@@ -2717,9 +2737,16 @@ class _MoveExplainer:
         self.tag("missed-recapture")
         short = (f"Recapturing with {best_ref} was better." if self.ctx.classification == "inaccuracy"
                  else f"Doesn't recapture — {best_ref} was necessary.")
+        # "would have restored the balance" read as "made the game equal": say what the recapture does,
+        # and only when it wins the material back (30.Kxg2 with a queen up anyway just adds to the lead).
+        prev = self.ctx.prev
+        after_best = self.board.copy(stack=False)
+        after_best.push(self.ctx.best_move)
+        restores = prev is not None and balance(after_best, self.me) <= balance(prev.board, self.me) + 1
+        tail = f" {best_ref} would have won the material back." if restores else ""
         return Reason("missed-recapture", P_CRITICAL, short,
                       f"{self.side(self.opp, True)} just captured on {chess.square_name(sq)}, "
-                      f"and {self.ref} doesn't take back. {best_ref} would have restored the balance.")
+                      f"and {self.ref} doesn't take back.{tail}")
 
     def _wrong_recapture_reason(self, best_ref: str) -> Reason:
         """The move takes back, but with a different piece than the engine's
@@ -3548,6 +3575,12 @@ class _MoveExplainer:
     def _refutation_clauses(self, r: chess.Move) -> list[str]:
         clauses = []
         sac = find_sacrifice(self.after, r)
+        reply = self.ctx.reply_line
+        if sac is not None and reply is not None and reply.move == r:
+            # 4...Nxe4 5.Nxe4 d5 (the fork trick) wins the piece back at once: no sacrifice.
+            o = play_line(self.after, list(reply.pv)[:QUICK + 1], self.opp, max_plies=QUICK + 1)
+            if len(o.moves) >= 3 and o.material_by(len(o.moves)) >= 0:
+                sac = None
         if sac is not None:
             clauses.append(f"sacrifices the {PIECE_NAMES[sac.piece_type]} to break through")
         threat_clause = self._refutation_threat(r)
@@ -4202,7 +4235,9 @@ class _MoveExplainer:
             return ""  # the punishment would still work: don't claim otherwise
         if not self._refutation_has_point(refutation):
             return ""  # "takes the sting out of 10.b3" when nobody said what the sting is
-        if taken is not None and not self.after.gives_check(refutation):
+        # 13.b3 Qxg2: the pawn is still taken for free after the better move, so it is not "kept safe";
+        # the better move only makes the capture less harmful (no trapped rook).
+        if taken is not None and not self.after.gives_check(refutation) and see(after_best, refutation) <= 0:
             return f"keeps the {PIECE_NAMES[taken]} safe"
         # Say how the threat is met rather than "takes the sting out of 20.Re1".
         if len(line.pv) >= 2 and line.pv[0] == refutation:  # the line starts with the forced refutation
@@ -4334,6 +4369,12 @@ def _trade_back_clause(board: chess.Board, move: chess.Move, history: History,
     return ""
 
 
+def _has_pieces(board: chess.Board, color: chess.Color) -> bool:
+    """Does ``color`` have a knight, bishop, rook or queen?  An "outpost" only
+    matters against pieces: with king and pawns left (57...Bd4) it means nothing."""
+    return any(board.pieces(pt, color) for pt in (chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN))
+
+
 def _purpose_clauses(
     board: chess.Board,
     move: chess.Move,
@@ -4440,7 +4481,7 @@ def _purpose_clauses(
         state = file_state(after, chess.square_file(move.to_square), me)
         if state in ("open", "semi-open") and chess.square_file(move.to_square) != chess.square_file(move.from_square):
             clauses.append(f"takes the {state} {chess.FILE_NAMES[chess.square_file(move.to_square)]}-file")
-    if piece_type in (chess.KNIGHT, chess.BISHOP) and is_outpost(after, move.to_square, me):
+    if piece_type in (chess.KNIGHT, chess.BISHOP) and is_outpost(after, move.to_square, me) and _has_pieces(after, not me):
         clauses.append(f"plants the {piece} on an outpost")
     if not clauses:
         hits = [t for t in after.attacks(move.to_square)

@@ -156,7 +156,12 @@ def line_relations(board: chess.Board, color: chess.Color) -> list[LineRelation]
             if back.piece_type == chess.KING:
                 relations.append(LineRelation("pin", sq, first, second, True))
             elif front.piece_type == chess.KING:
-                if back.piece_type != chess.PAWN and (value(back.piece_type) > v_attacker or not is_defended(board, second)):
+                # 20.Rxc8+ Rxc8: the checker is simply taken (or the check blocked), so the king need
+                # not move and nothing behind it is exposed.
+                king_must_move = board.turn != front.color or all(
+                    m.from_square == first for m in board.legal_moves)
+                if (king_must_move and back.piece_type != chess.PAWN
+                        and (value(back.piece_type) > v_attacker or not is_defended(board, second))):
                     relations.append(LineRelation("skewer", sq, first, second, True))
             elif value(back.piece_type) > value(front.piece_type):
                 if value(back.piece_type) > v_attacker or not is_defended(board, second):

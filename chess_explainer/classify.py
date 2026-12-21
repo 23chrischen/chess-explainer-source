@@ -214,6 +214,14 @@ def won_straight_back(ctx: "PlyContext", square: int) -> bool:
                                            for j in range(2, len(outcome.moves) + 1))
 
 
+def takes_pawn_about_to_queen(board: chess.Board, move: chess.Move) -> bool:
+    """The move captures an enemy pawn one step from promoting (on the
+    mover's second rank): giving a piece for it stops a new queen."""
+    if board.piece_type_at(move.to_square) != chess.PAWN or board.color_at(move.to_square) == board.turn:
+        return False
+    return chess.square_rank(move.to_square) == (1 if board.turn == chess.WHITE else 6)
+
+
 def own_previous_board(ctx: "PlyContext") -> Optional[chess.Board]:
     """The position right after the mover's previous move (opponent to move)."""
     if ctx.prev is None or ctx.prev.prev is None:
@@ -324,6 +332,8 @@ def _special(ctx: "PlyContext", t: Thresholds) -> Optional[str]:
     sac = find_sacrifice(board, move, own_previous_board(ctx)) if ctx.lost_anyway is None else None
     if sac is not None and won_straight_back(ctx, sac.square):
         sac = None  # 16...Ne5 17.dxe5 Rxd3: the knight is won straight back, no sacrifice
+    if sac is not None and takes_pawn_about_to_queen(board, move):
+        sac = None  # 52.Nxf2 Bxf2: the knight goes for a pawn that was about to queen, no sacrifice
     if (sac is not None and ctx.e_played >= 0.45 and not is_recapture(ctx)
             and (second is None or second < t.trivially_winning)):
         return "brilliant"
