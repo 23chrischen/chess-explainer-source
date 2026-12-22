@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { GameReport, PlayerRating } from '../types'
-import { levelRows, modelName, ratingText } from './levels'
+import { modelName, ratingText } from './levels'
 
 const rating = (r: Partial<PlayerRating>): PlayerRating => ({ rating: 800, pool: 'chesscom_rapid', model: 1060, source: 'request', level: 1100, ...r })
 
@@ -27,19 +27,11 @@ describe('ratingText', () => {
   })
 })
 
-describe('levelRows', () => {
-  const report = (extra: Partial<GameReport>) =>
-    ({ white: { name: 'Alice' }, black: { name: 'Bob' }, ...extra }) as unknown as GameReport
+describe('modelName', () => {
+  const report = (extra: Partial<GameReport>) => ({ ...extra }) as unknown as GameReport
 
-  it('has a row per side when the report was tuned to the players', () => {
-    const rows = levelRows(report({ ratings: { white: rating({}), black: rating({ rating: 850, model: 1100, source: 'pgn' }) }, human_model: 'maia3' }))
-    expect(rows?.map(r => r.name)).toEqual(['Alice', 'Bob'])
-    expect(rows?.[1].text).toBe('850 chess.com rapid from the game, about 1100 on Lichess blitz')
+  it('names the human model, or nothing when the report does not say', () => {
     expect(modelName(report({ human_model: 'maia3' }))).toBe('Maia-3')
-  })
-
-  it('is empty without ratings', () => {
-    expect(levelRows(report({}))).toBeNull()
     expect(modelName(report({}))).toBe('')
   })
 })

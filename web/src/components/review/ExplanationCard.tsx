@@ -2,9 +2,11 @@ import { isError } from '../../lib/classification'
 import type { LinkContext } from '../../lib/moveLinks'
 import { useScrollEdges } from '../../lib/useScrollEdges'
 import { STYLE_OPTIONS, adviceFor, type AdviceSettings } from '../../lib/findable'
+import { SAID_BY_CHIP, findChip } from '../../lib/findChip'
 import type { MoveReport, MoveSkeleton, Perspective, PlayerRating } from '../../types'
 import { MoveText, type MoveTextProps } from '../MoveText'
 import { ClassBand } from './ClassBand'
+import { FindChip } from './FindChip'
 import { LinesTable } from './LinesTable'
 import { TagChip } from './TagChip'
 import { PendingBody, type PendingInfo } from './PendingBody'
@@ -29,27 +31,24 @@ export interface ExplanationCardProps {
   /** Jumps to the latest analysed move (pending cards). Without it the button is hidden. */
   onLatest?: () => void
   notice: StreamNoticeProps | null
-  /** The reader's advice settings and the button that changes them; shown on moves with findable alternatives. */
-  advice?: { settings: AdviceSettings; onOpen: () => void; ratings?: { white: PlayerRating; black: PlayerRating } | null }
+  /** The reader's advice settings and how to change them, for the findability label and its panel. `model` names the
+   * human model ("Maia-3"). */
+  advice?: { settings: AdviceSettings; onOpen: () => void; ratings?: { white: PlayerRating; black: PlayerRating } | null; model?: string }
   /** A move the reader tried on the board: the written explanation shows only when `shown` (the class band and the
    * engine's lines always do). */
   explain?: { shown: boolean; onToggle: () => void }
   className?: string
 }
 
-/** "Advice for your rating (800 chess.com rapid) · Balanced · Change": which rating the "Better was ..." move was
- * chosen for, as the reader typed it; how it maps onto the human model is on hover and in the Overview. */
-function AdviceLine({ move, perspective, settings, onOpen, ratings }: { move: MoveReport; perspective: Perspective } & NonNullable<ExplanationCardProps['advice']>) {
-  const { label, detail } = adviceFor(move, settings, perspective, ratings)
-  const style = STYLE_OPTIONS.find(o => o.value === settings.style)?.label ?? ''
-  return (
-    <p className="mt-3 flex flex-wrap items-center gap-x-2 text-ui text-muted">
-      <span title={detail || undefined}>{settings.style === 'engine' ? `Suggesting the ${style.toLowerCase()} move` : `Advice for ${label} · ${style}`}</span>
-      <button type="button" className="btn btn-secondary btn-sm" onClick={onOpen}>
-        Change
-      </button>
-    </p>
-  )
+/** The findability label for a move, with what its panel needs; null when there is nothing human to say. */
+function chipFor(move: MoveReport | undefined, perspective: Perspective, advice: ExplanationCardProps['advice']) {
+  if (!move || !advice) return null
+  const chip = findChip(move, advice.settings, perspective)
+  if (!chip) return null
+  const rated = !!move.better || !!advice.ratings?.[move.color]
+  const style = move.better ? (STYLE_OPTIONS.find(o => o.value === advice.settings.style)?.label ?? '') : ''
+  const basis = rated ? { ...adviceFor(move, advice.settings, perspective, advice.ratings), style } : null
+  return <FindChip key={move.ply} chip={chip} basis={basis} model={advice.model ?? ''} onChange={advice.onOpen} />
 }
 
 /** Shows or hides the written explanation of a move tried on the board. */
@@ -92,6 +91,8 @@ export function ExplanationCard({
 }: ExplanationCardProps) {
   const bodyRef = useScrollEdges('y')
   const opening = move?.opening && move.opening !== context.previous?.opening ? move.opening : ''
+  const chip = chipFor(move, perspective, advice)
+  const tags = (move?.tags ?? []).filter(tag => !(chip && SAID_BY_CHIP.has(tag)))
 
   return (
     <article
@@ -103,7 +104,15 @@ export function ExplanationCard({
           <StreamNotice {...notice} />
         </div>
       )}
-      <ClassBand className="row-start-2" move={move} skeleton={skeleton} keyMoment={keyMoment} perspective={perspective} pending={pending} />
+      <ClassBand
+        className="row-start-2"
+        move={move}
+        skeleton={skeleton}
+        keyMoment={keyMoment}
+        perspective={perspective}
+        pending={pending}
+        chip={chip}
+      />
       {/* Keyed by ply so a new move starts at the top of its text. */}
       <div key={skeleton.ply} ref={bodyRef} className="scroll-y row-start-3 min-h-0 pt-5 pb-4">
         {move && explain && !explain.shown ? (
@@ -119,10 +128,9 @@ export function ExplanationCard({
                 <MoveText text={move.long} context={context} onPlayLine={onPlayLine} active={active} onSquares={onSquares} />
               </p>
             )}
-            {advice && move.better && <AdviceLine move={move} perspective={perspective} {...advice} />}
-            {move.tags.length > 0 && (
+            {tags.length > 0 && (
               <ul className="mt-4 flex flex-wrap gap-2">
-                {move.tags.slice(0, 4).map(tag => (
+                {tags.slice(0, 4).map(tag => (
                   <TagChip key={tag} tag={tag} />
                 ))}
               </ul>

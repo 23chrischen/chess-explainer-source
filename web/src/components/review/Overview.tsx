@@ -1,7 +1,6 @@
 import { useId, useMemo } from 'react'
 
 import { formatAccuracy, formatEta, formatSwingShort, classLabel, refWithSymbol, resultLabel } from '../../lib/format'
-import { levelRows, modelName } from '../../lib/levels'
 import { gameMoveLine, type LinkContext } from '../../lib/moveLinks'
 import { useScrollEdges } from '../../lib/useScrollEdges'
 import type { Classification, GameReport, MoveReport, Side } from '../../types'
@@ -72,7 +71,6 @@ export function Overview({
   const ending = report?.ending.trim() ?? ''
   const summary = report?.summary.trim() ?? ''
   const showEnding = !!ending && !summary.endsWith(ending)
-  const levels = report ? levelRows(report) : null
   const primary = returnTo ? `Back to ${returnTo.label}` : startTarget ? `Start the review · ${startTarget.label}` : ''
 
   const rowProps = { context, onPlayLine, active }
@@ -175,23 +173,6 @@ export function Overview({
           </section>
         )}
 
-        {report && levels && (
-          <section aria-labelledby={`${id}-levels`} className="min-w-0 @overview/overview:col-span-2">
-            <h3 id={`${id}-levels`} className={KICKER}>
-              Player levels
-            </h3>
-            <p className="mt-2 max-w-reading text-ui text-body">
-              {`When an explanation says “players at your level” (or your opponent’s), it means players rated like that side${modelName(report) ? `, as the ${modelName(report)} human model predicts them` : ''}:`}
-            </p>
-            <ul className="mt-2 max-w-reading text-ui text-body">
-              {levels.map(row => (
-                <li key={row.side}>
-                  <span className="font-medium text-ink">{row.name}</span>: {row.text}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
       </div>
 
       {showFooter && (

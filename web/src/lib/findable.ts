@@ -82,16 +82,19 @@ const fill = (template: string, p: number, level: number, players?: string) => {
 }
 
 /** The "Better was ..." sentences for the reader's level and style; `players` names the players at `level`
- * ("players at your level"). */
-export function compose(better: Better, level: number, style: AdviceStyle, players?: string): string {
+ * ("players at your level"). Without `shares` the sentences that only say how many players find a move are left
+ * out: the page shows those in the move's findability label instead. */
+export function compose(better: Better, level: number, style: AdviceStyle, players?: string, shares = true): string {
   const [chosen, hard, simpler] = pick(better.options, better.played_value, level, style)
   if (style === 'engine') return chosen.text
   const best = bestOf(better.options)
   const parts = [chosen.text]
   const [f, where] = findability(chosen, level)
-  if (where !== null && (hard || f < NAME_STEP_BELOW)) parts.push(fill(chosen.steps[where].text, f, level, players))
-  else if (hard) parts.push(fill(better.hard, f, level, players))
-  if (chosen !== best) parts.push(fill(better.engine_hard, findability(best, level)[0], level, players))
+  if (shares) {
+    if (where !== null && (hard || f < NAME_STEP_BELOW)) parts.push(fill(chosen.steps[where].text, f, level, players))
+    else if (hard) parts.push(fill(better.hard, f, level, players))
+    if (chosen !== best) parts.push(fill(better.engine_hard, findability(best, level)[0], level, players))
+  }
   if (simpler) parts.push(simpler.simpler)
   return parts.filter(Boolean).join(' ')
 }
@@ -170,13 +173,15 @@ export function adviceFor(
 }
 
 /** The move as the reader's settings show it: the "Better was ..." sentences, the Better line and its evaluation
- * follow the chosen move, and the engine's move (when another is shown) becomes a playable side line. */
-export function applyAdvice(move: MoveReport, settings: AdviceSettings, perspective: Perspective): MoveReport {
+ * follow the chosen move, and the engine's move (when another is shown) becomes a playable side line. With
+ * `shares: false` (the review page, whose findability label says it) the sentences that only give a share of players
+ * are left out. */
+export function applyAdvice(move: MoveReport, settings: AdviceSettings, perspective: Perspective, shares = true): MoveReport {
   const better = move.better
   const level = adviceLevel(move, settings, perspective)
   if (!better || level === null || !better.options.length || !move.long.includes(better.text)) return move
   const [chosen] = pick(better.options, better.played_value, level, settings.style)
-  const text = compose(better, level, settings.style, advicePlayers(move, settings, perspective))
+  const text = compose(better, level, settings.style, advicePlayers(move, settings, perspective), shares)
   // A report newer than this page can carry a slot it cannot fill: the server's sentence is complete.
   if (PLACEHOLDER.test(text)) return move
   const best = bestOf(better.options)

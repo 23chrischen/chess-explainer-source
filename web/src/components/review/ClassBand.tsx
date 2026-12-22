@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 import { classStyle } from '../../lib/classification'
 import { classLabel, formatSwing, refWithSymbol, winChanceText } from '../../lib/format'
@@ -16,6 +16,9 @@ export interface ClassBandProps {
   /** The reader's side: the win chance then reads "Your win chance". */
   perspective: Perspective
   pending?: PendingInfo | null
+  /** The findability label ("Better 6...Qg5 · found by 11%"). It takes the place of "Key moment 2 of 4", which the
+   * key-moment rail already shows. */
+  chip?: ReactNode
   className?: string
 }
 
@@ -24,7 +27,7 @@ const ROW = 'flex flex-wrap items-baseline justify-between gap-x-3'
 
 /** The class band at the top of the explanation card (spec §7.10): a full class-colour band for notable moves, a
  * hollow coral one for a miss, a hairline one for quiet moves and the pending treatment for a move not analysed. */
-export function ClassBand({ move, skeleton, keyMoment, perspective, pending, className }: ClassBandProps) {
+export function ClassBand({ move, skeleton, keyMoment, perspective, pending, chip, className }: ClassBandProps) {
   if (!move) return <PendingBand skeleton={skeleton} pending={pending} className={className} />
 
   const style = classStyle(move.classification, move.label)
@@ -40,7 +43,7 @@ export function ClassBand({ move, skeleton, keyMoment, perspective, pending, cla
   const css: CSSProperties | undefined = fill ? { background: style.bg, color: style.fg } : undefined
 
   return (
-    <header className={[BASE, treatment, className].filter(Boolean).join(' ')} style={css}>
+    <header className={[BASE, 'relative', treatment, className].filter(Boolean).join(' ')} style={css}>
       <Badge cls={move.classification} size={32} halo={fill} />
       <div className="min-w-0">
         <div className={`${ROW} text-label`}>
@@ -52,7 +55,14 @@ export function ClassBand({ move, skeleton, keyMoment, perspective, pending, cla
           <span className="text-ui whitespace-nowrap tabular-nums">{formatSwing(move)}</span>
         </div>
         <div className={`${ROW} mt-0.5 text-ui tabular-nums ${fill ? '' : 'text-muted'}`}>
-          {keyMoment && <span className="font-medium whitespace-nowrap">{`Key moment ${keyMoment.n} of ${keyMoment.of}`}</span>}
+          {chip ? (
+            <span className="flex min-w-0 items-center">
+              {keyMoment && <span className="sr-only">{`Key moment ${keyMoment.n} of ${keyMoment.of}. `}</span>}
+              {chip}
+            </span>
+          ) : (
+            keyMoment && <span className="font-medium whitespace-nowrap">{`Key moment ${keyMoment.n} of ${keyMoment.of}`}</span>
+          )}
           <span className="ml-auto whitespace-nowrap">
             <span aria-hidden="true">{win.visible}</span>
             <span className="sr-only">{win.spoken}</span>

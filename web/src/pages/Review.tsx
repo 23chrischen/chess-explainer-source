@@ -42,7 +42,9 @@ import {
   startTarget,
   type NavInput,
 } from '../lib/navigation'
-import { applyAdvice, levelsOf, type AdviceSettings } from '../lib/findable'
+import { levelsOf, type AdviceSettings } from '../lib/findable'
+import { modelName } from '../lib/levels'
+import { shownMove } from '../lib/findChip'
 import {
   loadAdviceStyle,
   loadExploreText,
@@ -109,7 +111,7 @@ export function Review({ game, routePly = 0, routeOverview = false, initialPrevi
   // analysis, and everything below reads the moves as shown.
   const [advice, setAdvice] = useState<AdviceSettings>(() => ({ rating: null, pool: loadRating()?.pool ?? 'chesscom_rapid', style: loadAdviceStyle() }))
   const [adviceOpen, setAdviceOpen] = useState(false)
-  const moves = useMemo(() => analysed.map(m => m && applyAdvice(m, advice, game.perspective)), [analysed, advice, game.perspective])
+  const moves = useMemo(() => analysed.map(m => m && shownMove(m, advice, game.perspective)), [analysed, advice, game.perspective])
   const adviceLevels = useMemo(() => {
     const found = analysed.find(m => m?.better?.options.length)?.better
     return found ? levelsOf(found) : []
@@ -533,7 +535,7 @@ export function Review({ game, routePly = 0, routeOverview = false, initialPrevi
         pending={pendingInfo(game, ply)}
         onLatest={onLatest}
         notice={notice}
-        advice={{ settings: advice, onOpen: () => setAdviceOpen(true), ratings: report?.ratings }}
+        advice={{ settings: advice, onOpen: () => setAdviceOpen(true), ratings: report?.ratings, model: report ? modelName(report) : '' }}
       />
     )
   )

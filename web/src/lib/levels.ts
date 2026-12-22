@@ -1,6 +1,6 @@
 // Which player levels the explanations were written for: one place on the page that names the ratings behind
 // "players at your level", the conversion to the human model's scale, and the model.
-import type { GameReport, PlayerRating, Side } from '../types'
+import type { GameReport, PlayerRating } from '../types'
 import { POOLS } from './ratings'
 
 const MODEL_NAMES: Record<string, string> = { maia3: 'Maia-3', maia1: 'Maia-1' }
@@ -16,19 +16,6 @@ export function ratingText(r: PlayerRating): string {
   if (r.model < r.level - 50) parts.push(`modelled at ${r.level}, the lowest level the model knows`)
   else if (r.model > r.level + 50) parts.push(`modelled at ${r.level}, the highest level the model knows`)
   return parts.join(', ')
-}
-
-export interface LevelRow {
-  side: Side
-  name: string
-  text: string
-}
-
-/** One row per side, or null when the report was not tuned to the players' ratings. */
-export function levelRows(report: GameReport): LevelRow[] | null {
-  const ratings = report.ratings
-  if (!ratings) return null
-  return (['white', 'black'] as const).map(side => ({ side, name: report[side].name, text: ratingText(ratings[side]) }))
 }
 
 /** "Maia-3", or "" when the report does not say. */
