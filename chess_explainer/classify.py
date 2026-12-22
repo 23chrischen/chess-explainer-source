@@ -214,6 +214,31 @@ def won_straight_back(ctx: "PlyContext", square: int) -> bool:
                                            for j in range(2, len(outcome.moves) + 1))
 
 
+def capture_on(after: chess.Board, square: int) -> Optional[chess.Move]:
+    """The cheapest capture of the piece on ``square`` (the way it would be taken)."""
+    captures = [m for m in after.legal_moves if m.to_square == square and after.is_capture(m)]
+    if not captures:
+        return None
+    return min(captures, key=lambda m: value(after.piece_type_at(m.from_square)))
+
+
+def comes_back_plies(board: chess.Board, after: chess.Board, pv: Sequence[chess.Move], max_k: int = 6) -> int:
+    """After the move (``board`` -> ``after``) and the line ``pv`` that takes the offered
+    piece, the number of plies (2, 4 or 6) after which the mover is level again or better
+    than before the move, and stays so to the end of the line; 0 if not.  The fork trick
+    (4...Nxe4 5.Nxe4 d5) and 7...Nxb4 8.cxb4 Bxb4+ 9.Bd2 Bxa3 win the piece straight back:
+    no sacrifice.  ``max_k`` caps the wait: the Opera Game's 10.Nxb5 cxb5 11.Bxb5+ Nbd7 12.O-O-O
+    Rb8 13.Rxd7 only gets the knight back after a quiet move, so its offer still counts (max_k=4)."""
+    me = board.turn
+    o = play_line(after, list(pv), me, max_plies=6)
+    start = balance(board, me)
+    for k in (2, 4, 6):
+        if k <= max_k and k <= len(o.moves) and all(balance(o.board_at(j), me) >= start
+                                                    for j in range(k, len(o.moves) + 1)):
+            return k
+    return 0
+
+
 def takes_pawn_about_to_queen(board: chess.Board, move: chess.Move) -> bool:
     """The move captures an enemy pawn one step from promoting (on the
     mover's second rank): giving a piece for it stops a new queen."""
@@ -332,6 +357,9 @@ def _special(ctx: "PlyContext", t: Thresholds) -> Optional[str]:
     sac = find_sacrifice(board, move, own_previous_board(ctx)) if ctx.lost_anyway is None else None
     if sac is not None and won_straight_back(ctx, sac.square):
         sac = None  # 16...Ne5 17.dxe5 Rxd3: the knight is won straight back, no sacrifice
+    take = ctx.take_line
+    if sac is not None and take is not None and comes_back_plies(board, ctx.after, take.pv, max_k=4):
+        sac = None  # 7...Nxb4 8.cxb4 Bxb4+ 9.Bd2 Bxa3: declined by the engine, but taking it gives it straight back
     if sac is not None and takes_pawn_about_to_queen(board, move):
         sac = None  # 52.Nxf2 Bxf2: the knight goes for a pawn that was about to queen, no sacrifice
     if (sac is not None and ctx.e_played >= 0.45 and not is_recapture(ctx)

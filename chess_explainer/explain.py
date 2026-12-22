@@ -39,7 +39,7 @@ from .board_tools import (
     value,
     with_turn,
 )
-from .classify import LABELS, NEGATIVE, find_sacrifice, is_recapture, own_previous_board, takes_pawn_about_to_queen
+from .classify import LABELS, NEGATIVE, capture_on, classify, comes_back_plies, find_sacrifice, is_recapture, own_previous_board, takes_pawn_about_to_queen
 from .engine import Engine, EngineLine, position_key
 from .episodes import level_word, rank
 from .language import Voice, a_or_an, capitalize, describe_eval, join_list, piece_at, sentence, short_piece_at
@@ -369,7 +369,19 @@ class Explainer:
         return f"players at {self.voice.poss(color)} level"
 
     def explain(self, ctx: PlyContext) -> Explanation:
+        if ctx.classification == "brilliant" and ctx.take_line is None:
+            # 19...Qxc3!!: the engine declines the knight, and taking it (20.Rxe3 Rxe3 21.Qxe3 Qxa1+)
+            # gives it straight back. The analysis only had the reply's lines; search the capture here
+            # (the analysis must not search more than was prefetched) and judge the move again.
+            ctx.take_line = self._take_line(ctx)
+            if ctx.take_line is not None:
+                ctx.classification = classify(ctx)
         return _MoveExplainer(self, ctx).build()
+
+    def _take_line(self, ctx: PlyContext) -> Optional[EngineLine]:
+        sac = find_sacrifice(ctx.board, ctx.move, own_previous_board(ctx))
+        take = capture_on(ctx.after, sac.square) if sac is not None else None
+        return self.line_for(ctx.after, take) if take is not None else None
 
     def threat_after(self, board: chess.Board, move: chess.Move) -> Optional[EngineLine]:
         """Null-move search after ``move``: what does it threaten?"""
@@ -843,16 +855,17 @@ class _MoveExplainer:
 
     def _piece_comes_back(self, take: Optional[chess.Move]) -> str:
         """The acceptance line, when the mover has the material back within three of
-        its own moves (4...Nxe4 5.Nxe4 d5 6.Bd3 dxe4): "" otherwise."""
-        reply = self.ctx.reply_line
-        if take is None or reply is None or reply.move != take:
+        its own moves (4...Nxe4 5.Nxe4 d5 6.Bd3 dxe4): "" otherwise.  The engine's
+        reply if it takes, else its line for taking (7...Nxb4 8.cxb4 Bxb4+ 9.Bd2 Bxa3)."""
+        if take is None:
             return ""
-        o = play_line(self.after, list(reply.pv), self.me, max_plies=6)
-        start = balance(self.board, self.me)  # before the move: the offer is judged against this
-        for k in (2, 4, 6):
-            if k <= len(o.moves) and all(balance(o.board_at(j), self.me) >= start for j in range(k, len(o.moves) + 1)):
-                return o.text(plies=k)
-        return ""
+        reply = self.ctx.reply_line
+        line = reply if reply is not None and reply.move == take else (
+            self.ctx.take_line if self.ctx.take_line is not None else self.parent.line_for(self.after, take))
+        if line is None or line.move != take:
+            return ""
+        k = comes_back_plies(self.board, self.after, line.pv, max_k=6 if line is reply else 4)
+        return format_line(self.after, list(line.pv)[:k]) if k else ""
 
     def _still_taboo_reasons(self) -> list[Reason]:
         """A piece offered on an earlier move is still en prise and still
@@ -1511,6 +1524,10 @@ class _MoveExplainer:
         if after.is_check() and threat_move not in after.legal_moves:
             reply = self.ctx.reply_line
             hits = threat_move.from_square in after.attacks(move.to_square)
+            if hits and after.attackers(self.opp, threat_move.from_square):
+                # 29.Qc3+ "also hits" the rook on e1, which the queen on f2 guards: taking it would cost
+                # the queen, so the check hits nothing.
+                hits = value(after.piece_type_at(threat_move.from_square) or chess.PAWN) > value(self.piece_type)
             if hits and after.piece_type_at(threat_move.from_square) not in (None, chess.KING):
                 # 16.Nf6+ also forks the rook on g8 that threatened 16...Rxg3: not a mere delay.
                 return ("answers with a check", f"answers with a check that also hits "
@@ -2062,6 +2079,9 @@ class _MoveExplainer:
                 continue  # already described as a trade offer
             if sq in board.attacks(self.move.from_square):
                 continue
+            if "attacks-pinned" in self.tags and any(rel.kind == "pin" and rel.front == sq
+                                                     for rel in line_relations(after, self.me)):
+                continue  # 20...c6: the pile-up on the pinned knight already gave the count
             attackers, defenders = len(after.attackers(self.me, sq)), len(after.attackers(self.opp, sq))
             if attackers > defenders or defenders == 0:
                 weak.append(sq)
@@ -2331,7 +2351,11 @@ class _MoveExplainer:
         if castled_side(board, self.me) is None and self.phase == "opening":
             return []
         # A recapture toward the king (18...hxg6) opens a file at it: not the luft a quiet pawn step gives.
-        if self._back_rank_was_weak() and castled_side(board, self.me) is not None and not self.captured:
+        # Luft is the quiet one-step push (h3, g3); a two-step push (11.f4, 11.h4) is a pawn break or a
+        # lunge at an enemy pawn, and calling it luft hides what it is for.
+        single_step = abs(chess.square_rank(move.to_square) - chess.square_rank(move.from_square)) == 1
+        if (self._back_rank_was_weak() and castled_side(board, self.me) is not None and not self.captured
+                and single_step):
             self.tag("luft")
             return [Reason("luft", P_PLAN - 5, sentence(self.say("gives", "the king an escape square (luft)")),
                            sentence(f"{self.ref} creates luft, an escape square for the king, so back-rank mates are no longer a worry"))]
@@ -2489,8 +2513,10 @@ class _MoveExplainer:
             return []  # it's about to be captured, so it gains no time
         hits = [t for t in after.attacks(move.to_square)
                 if after.color_at(t) == self.opp and after.piece_type_at(t) not in (None, chess.PAWN, chess.KING)
-                and value(after.piece_type_at(t)) > value(pt) and t not in board.attacks(move.from_square)]
-        if not hits:
+                and value(after.piece_type_at(t)) > value(pt) and t not in board.attacks(move.from_square)
+                and not after.is_pinned(self.opp, t)
+                and not any(rel.kind == "pin" and rel.front == t for rel in line_relations(after, self.me))]
+        if not hits:  # a pinned piece can't "have to move" (20...c6 against the pinned knight on d5)
             return []
         target = max(hits, key=lambda s: value(after.piece_type_at(s)))
         self.tag("tempo")
@@ -2767,6 +2793,13 @@ class _MoveExplainer:
             victim = PIECE_NAMES[self.after.piece_type_at(r.to_square)]
             long += (f": {piece_at(self.board, origin)} was guarding {chess.square_name(r.to_square)}, "
                      f"and {self.ref_after(r)} wins {a_or_an(victim)}")
+        elif r is not None and r in self.after.legal_moves and self.ctx.classification in ("mistake", "blunder"):
+            # 12.Nxf4?? Bf6: "the wrong piece" alone gives no reason; the punishing reply's threat does.
+            threat = self._refutation_threat(r)
+            if threat:
+                r_ref = self.ref_after(r)
+                short = f"Takes back with the wrong piece: it allows {r_ref}, which {threat}."
+                long += f". {self.ref} allows {r_ref}, which {threat}"
         return Reason("missed-recapture", P_CRITICAL, short, sentence(long))
 
     def _missed_recapture_check(self) -> Optional[Reason]:
@@ -2836,6 +2869,8 @@ class _MoveExplainer:
         if (sac is None or reply is None or reply.move is None or reply.move.to_square != sac.square
                 or sac.square != self.move.to_square):
             return None
+        if comes_back_plies(self.board, self.after, reply.pv, max_k=4):
+            return None  # 10.Bxf7+ Kxf7 11.Qb3+ d5 12.Qxa3: the bishop comes straight back
         outcome = self.outcome
         target = outcome.material_by(3)
         if target > -1:
@@ -3158,6 +3193,10 @@ class _MoveExplainer:
         run = pawn_run(self.board, [self.move] + list(reply.pv), self.me, max_plies=RUN_SHOWN)
         if run is None:
             return []
+        if not run.queens and (run.plies > 7 or self.see_value >= 1):
+            # 24.Bxh6 wins a pawn; "after 24.Bxh6 Qc3 ... 29.fxg7, your pawn reaches g7" eleven plies
+            # later is not why it was played.
+            return []
         full = play_line(self.board, [self.move] + list(reply.pv), self.me, max_plies=run.plies)
         pawn = f"{self.v.poss(self.me)} {run.name[4:]}"
         self.tag("pawn-run")
@@ -3239,7 +3278,9 @@ class _MoveExplainer:
                 and whole):
             self.tag("ignores-threat")
             victim = piece_at(self.board, victim_sq)
-            return Reason("ignores-threat", P_CRITICAL, f"Leaves {victim} hanging; {r_ref} takes it.",
+            # 14...Be6 15.Bxg5 Qxg5 16.Nxh8: the first move takes something else; name the whole line.
+            taker = r_ref if r.to_square == victim_sq else self._capture_ref_in_reply(victim_sq) or r_ref
+            return Reason("ignores-threat", P_CRITICAL, f"Leaves {victim} hanging; {taker} takes it.",
                           f"{capitalize(victim)} was under attack, and {self.ref} does nothing about it. "
                           f"After {line}, {result}.")
         if (not deep and victim_sq is not None and self.board.piece_at(victim_sq) is not None
@@ -3269,6 +3310,20 @@ class _MoveExplainer:
                 + f": after {line}, {result}.")
         return Reason("loses-material", P_CRITICAL - 5, short, long)
 
+    def _capture_ref_in_reply(self, square: int, plies: int = 5) -> str:
+        """The move of the engine's reply line that captures on ``square`` ("16.Nxh8"), if any."""
+        reply = self.ctx.reply_line
+        if reply is None:
+            return ""
+        b = self.after.copy(stack=False)
+        for m in list(reply.pv)[:plies]:
+            if m not in b.legal_moves:
+                break
+            if m.to_square == square and b.is_capture(m) and b.turn == self.opp:
+                return move_ref(b, m)
+            b.push(m)
+        return ""
+
     def _opened_line_to(self, victim_sq: int) -> str:
         for attacker in self.after.attackers(self.opp, victim_sq):
             if self.after.piece_type_at(attacker) in (chess.BISHOP, chess.ROOK, chess.QUEEN):
@@ -3288,6 +3343,10 @@ class _MoveExplainer:
             target = deeper  # the win keeps growing: describe the full haul
         elif 1 <= best.gain(quick=QUICK) <= target - 3:
             target = best.gain(quick=QUICK)  # part of the haul goes straight back: describe what is kept
+        # 15.Nxh8 takes the same rook that 15.Bxg5 Qxg5 16.Nxh8 wins: "Misses 15.Bxg5, which wins a
+        # rook" reads as if the move played won nothing.  The difference lies elsewhere.
+        if target >= 1 and self.outcome.gain(quick=QUICK + 1) >= target:
+            return None
         plies, gain_text = best.describe_change(target)
         gain_text = gain_text or "wins material"
         prev = self.ctx.prev
@@ -4218,6 +4277,17 @@ class _MoveExplainer:
             if self.captured and not self.board.is_capture(best):
                 return "avoids the trade"
             return ""
+        # 14...Be6? 15.Bxg5 Qxg5 16.Nxh8: the line ends by taking the rook that 14...Rh7 moves away.
+        # Name that piece, not the bishop the first move trades.
+        moved = self.board.piece_type_at(best.from_square)
+        if moved not in (None, chess.PAWN, chess.KING) and best.from_square in en_prise(self.board, self.me):
+            b = self.after.copy(stack=False)
+            for i, m in enumerate(list(reply.pv)[:4]):
+                if m not in b.legal_moves:
+                    break
+                if i % 2 == 0 and i > 0 and m.to_square == best.from_square and b.is_capture(m):
+                    return f"keeps the {PIECE_NAMES[moved]} safe"
+                b.push(m)
         taken = self.after.piece_type_at(refutation.to_square) if self.after.is_capture(refutation) else None
         if taken is not None:
             if see(self.after, refutation) <= 0 and self.outcome.material_by(LONG) >= 0:
@@ -4237,7 +4307,8 @@ class _MoveExplainer:
             return ""  # "takes the sting out of 10.b3" when nobody said what the sting is
         # 13.b3 Qxg2: the pawn is still taken for free after the better move, so it is not "kept safe";
         # the better move only makes the capture less harmful (no trapped rook).
-        if taken is not None and not self.after.gives_check(refutation) and see(after_best, refutation) <= 0:
+        if (taken is not None and not self.after.gives_check(refutation) and see(after_best, refutation) <= 0
+                and see(self.after, refutation) > 0):  # a trade on the first move (15.Bxg5 Qxg5) kept nothing
             return f"keeps the {PIECE_NAMES[taken]} safe"
         # Say how the threat is met rather than "takes the sting out of 20.Re1".
         if len(line.pv) >= 2 and line.pv[0] == refutation:  # the line starts with the forced refutation

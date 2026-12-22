@@ -15,7 +15,7 @@ import chess
 import chess.engine
 import chess.pgn
 
-from .classify import Thresholds, classify, find_sacrifice, forced_loss, own_previous_board
+from .classify import Thresholds, capture_on, classify, find_sacrifice, forced_loss, own_previous_board
 from .engine import Engine, EngineLine
 from .openings import Opening, OpeningBook
 from .positional import basic_mate_winner
@@ -48,6 +48,9 @@ class PlyContext:
     # A piece the move leaves to be taken that every other move loses too:
     # (its square after the move, the best alternative up to the capture).
     lost_anyway: Optional[tuple[int, list[chess.Move]]] = None
+    # When the move seems to offer a piece and the engine's reply declines it: the engine's
+    # line for taking it (19...Qxc3 20.Rxe3 Rxe3 21.Qxe3 Qxa1+), to see if the piece comes back.
+    take_line: Optional[EngineLine] = None
 
     @property
     def move_number(self) -> int:
@@ -215,11 +218,26 @@ def iter_plies(
         if ctx.is_best and ctx.loss > 0:
             ctx.played_score = ctx.best_score
         ctx.lost_anyway = _lost_anyway(engine, ctx)
+        ctx.take_line = _take_line(ctx)
         ctx.classification = classify(ctx, thresholds)
         yield ctx
         board, lines_before, faced_threat, prev = after, lines_after, threat, ctx
     if progress:
         progress(total, total)
+
+
+def _take_line(ctx: PlyContext) -> Optional[EngineLine]:
+    """The engine's line for taking a piece the move offers (from the reply's multi-PV lines)."""
+    if ctx.lost_anyway is not None or ctx.after.is_game_over():
+        return None
+    sac = find_sacrifice(ctx.board, ctx.move, own_previous_board(ctx))
+    if sac is None:
+        return None
+    take = capture_on(ctx.after, sac.square)
+    if take is None:
+        return None
+    # Only from the lines already searched: an extra search here would break prefetching.
+    return next((line for line in ctx.lines_after if line.move == take), None)
 
 
 def _lost_anyway(engine: Engine, ctx: PlyContext) -> Optional[tuple[int, list[chess.Move]]]:
