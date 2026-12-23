@@ -375,11 +375,8 @@ repository with:
 
 No variables are needed. The live site is https://chessexplainer.app (a custom domain on the Worker).
 
-**Deploying from GitHub.** `.github/workflows/deploy.yml` deploys `main` to that Worker after the tests pass, so
-a red build never goes live. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (create one in Cloudflare,
-My Profile, API Tokens, with the "Edit Cloudflare Workers" template) and `CLOUDFLARE_ACCOUNT_ID` (on the Workers &
-Pages overview). Then turn off the Worker's own Git builds (Settings, Build, disconnect the repository), or every
-push deploys twice. Every file is under the 25 MiB limit (the largest,
+Cloudflare's Git builds deploy every push to `main`. They don't wait for GitHub's tests, so keep "All tests"
+required on pull requests. Every file is under the 25 MiB limit (the largest,
 Pyodide's WebAssembly, is about 9.6 MB). Check locally with `cd web && npm run build:browser && npx wrangler dev`.
 
 **Security.** The server listens on 127.0.0.1, so other computers can't reach it. It only answers requests

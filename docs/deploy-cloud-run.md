@@ -97,7 +97,7 @@ tier), and this repository checked out on your computer.
   analyse games on your quota.
 - **Change the password:**
   `gcloud run services update chess-explainer --region us-central1 --update-env-vars CHESS_EXPLAINER_PASSWORD=NEW`
-- **Update the app:** run the deploy command from step 8 after `git pull`. (Merges to main now deploy to
+- **Update the app:** run the deploy command from step 8 after `git pull`. (Merges to main deploy to
   Cloudflare instead, see section E.)
 - **Open it to everyone later:** remove the password with
   `gcloud run services update chess-explainer --region us-central1 --remove-env-vars CHESS_EXPLAINER_PASSWORD`.
@@ -108,8 +108,8 @@ tier), and this repository checked out on your computer.
 
 ## E. Deploy automatically from GitHub
 
-> Since 2026-12-19 `.github/workflows/deploy.yml` deploys to Cloudflare (chessexplainer.app) instead; see the
-> README. This section describes the old Cloud Run workflow, kept for reference.
+> The Cloud Run workflow has been removed: since December 2026 the site (chessexplainer.app) is deployed by
+> Cloudflare's Git builds; see the README. This section is kept for reference.
 
 The workflow deployed main every time a pull request is merged, with the same settings as step 8,
 but only after the tests in `.github/workflows/tests.yml` pass on main. Deploys run one at a time. You can also
