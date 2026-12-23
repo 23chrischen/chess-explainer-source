@@ -12,6 +12,7 @@ import { MoveList } from '../components/review/MoveList'
 import type { MoveNavProps } from '../components/review/moveNav'
 import { MoveStrip } from '../components/review/MoveStrip'
 import { Overview } from '../components/review/Overview'
+import { PracticeCard } from '../components/review/PracticeCard'
 import type { ControlsProps } from '../components/review/Controls'
 import type { PreviewStripProps } from '../components/review/PreviewStrip'
 import type { StreamNoticeProps } from '../components/review/StreamNotice'
@@ -22,6 +23,21 @@ import { TopBar } from '../components/TopBar'
 import { boardShapes } from '../lib/boardTheme'
 import { boardMoveToUci, legalDests } from '../lib/chess'
 import { playOnBoard } from '../lib/explore'
+import { replayLine } from '../lib/chess'
+import {
+  attemptOf,
+  checked,
+  nextPuzzle,
+  puzzlesOf,
+  showAnswer,
+  startPractice,
+  tryMove,
+  uncheckable,
+  whoseMistakes,
+  type Attempt,
+  type PracticeState,
+  type Puzzle,
+} from '../lib/practice'
 import { useExplore } from '../lib/useExplore'
 import { SideLineCard } from '../components/review/SideLineCard'
 import { evalAfter, evalBarData } from '../lib/format'
@@ -143,6 +159,43 @@ export function Review({ game, routePly = 0, routeOverview = false, initialPrevi
   const move = moveAt(moves, ply)
   const skeletonMove = ply > 0 ? skeleton[ply - 1] : undefined
   const active = useMemo(() => (preview ? { line: preview.line, index: preview.index } : null), [preview])
+
+  // --- practice: the reader's mistakes as puzzles --------------------------------
+
+  const puzzles = useMemo(() => (report ? puzzlesOf(moves, game.perspective) : []), [report, moves, game.perspective])
+  const [practice, setPractice] = useState<PracticeState | null>(null)
+  // The ply practice put the board on: moving anywhere else (the move list, the graph, Back) ends practice.
+  const practicePly = useRef<number | null>(null)
+  const practiceAt = (puzzle: Puzzle) => {
+    practicePly.current = puzzle.ply - 1
+    goTo(puzzle.ply - 1)
+  }
+  const beginPractice = () => {
+    const state = startPractice(puzzles)
+    if (!state) return
+    setPractice(state)
+    practiceAt(state.puzzles[0])
+    announce(`Practice: position 1 of ${state.puzzles.length}.`)
+  }
+  const stopPractice = () => {
+    practicePly.current = null
+    setPractice(null)
+    goTo(0)
+  }
+  useEffect(() => {
+    if (practice && ply !== practicePly.current) {
+      practicePly.current = null
+      setPractice(null)
+    }
+    // Only a move of the board ends practice, not practice changing.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ply])
+  /** A move of the puzzle on the board: `kind` 'explore' has the explainer judge it (see useExplore below). */
+  const showAttempt = (puzzle: Puzzle, attempt: Attempt, kind: 'explore' | 'better' | 'game') => {
+    const steps = replayLine(puzzle.fen, [attempt.uci])
+    const anchor = puzzle.ply > 1 ? skeleton[puzzle.ply - 2].ref : ''
+    showLine({ startFen: puzzle.fen, startPly: puzzle.ply, steps, inGame: kind === 'game', kind, anchor }, 0)
+  }
 
   // --- what the components read ---------------------------------------------
 
@@ -315,7 +368,13 @@ export function Review({ game, routePly = 0, routeOverview = false, initialPrevi
     P: togglePlans,
     '?': () => setSheetOpen(true),
   }
-  useKeyboard(handlers, { enabled: !sheetOpen && !waiting, singleKeys, workspaceFixed: !touch })
+  const practiceHandlers: Record<string, KeyHandler> = {
+    Escape: () => stopPractice(),
+    f: flipBoard,
+    F: flipBoard,
+    '?': () => setSheetOpen(true),
+  }
+  useKeyboard(practice ? practiceHandlers : handlers, { enabled: !sheetOpen && !waiting, singleKeys, workspaceFixed: !touch })
 
   const onSingleKeys = (on: boolean) => {
     setSingleKeys(on)
@@ -391,25 +450,57 @@ export function Review({ game, routePly = 0, routeOverview = false, initialPrevi
     saveExploreText(!exploreText)
   }
   const exploredMove = explored?.status === 'ready' ? explored.move : undefined
+
+  // Practice: the explainer's verdict on a move it was asked to check, and a wrong move going back off the board.
+  useEffect(() => {
+    if (!practice || practice.status.kind !== 'checking' || !explored || explored.status === 'loading') return
+    const after = explored.status === 'ready' ? checked(practice, explored.move) : uncheckable(practice)
+    setPractice(after)
+    if (after.status.kind === 'solved') announce(`${after.status.tried.ref}: found it.`)
+    else if (after.status.kind === 'trying' && after.status.note?.kind === 'worse') announce(`${after.status.note.ref} ${after.status.note.sentence}. Try another move.`)
+    else announce(explored.status === 'error' ? explored.message : '')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [explored, practice])
+  useEffect(() => {
+    if (!practice || practice.status.kind !== 'trying' || !preview) return
+    const timer = window.setTimeout(() => exitPreview(), practice.status.note ? 900 : 0)
+    return () => window.clearTimeout(timer)
+  }, [practice, preview, exitPreview])
+  const hideShapes = !!practice && !practice.done && (practice.status.kind === 'trying' || practice.status.kind === 'checking')
   const shapes = useMemo(() => {
+    if (hideShapes) return []
     const squares = pointed ?? []
     const line = boardShapes({ move: preview ? undefined : move, preview: active, arrowsOn, plansOn, squares })
     if (!exploredMove || !preview) return line
     const goesOn = preview.index < preview.line.steps.length - 1
     const own = boardShapes({ move: exploredMove, arrowsOn: arrowsOn && !goesOn, plansOn: plansOn && !goesOn })
     return [...line.filter(s => !s.customSvg), ...own]
-  }, [move, preview, active, arrowsOn, plansOn, pointed, exploredMove])
+  }, [move, preview, active, arrowsOn, plansOn, pointed, exploredMove, hideShapes])
   // Trying a move: the side to move may play any legal move on the board. The game's own next move steps the game;
   // any other starts (or continues) the reader's own line, which "Back to game" leaves like any other preview.
   const dests = useMemo(() => (view.end ? new Map() : legalDests(view.fen)), [view.fen, view.end])
   const onBoardMove = (orig: Key, dest: Key) => {
+    if (practice) {
+      const puzzle = practice.puzzles[practice.at]
+      const attempt = attemptOf(puzzle, boardMoveToUci(view.fen, orig, dest))
+      if (!attempt || practice.done || practice.status.kind !== 'trying' || preview) return
+      const after = tryMove(practice, attempt)
+      setPractice(after)
+      const kind = after.status.kind === 'checking' ? 'explore' : after.status.kind === 'solved' ? 'better' : 'game'
+      showAttempt(puzzle, attempt, kind)
+      announce(after.status.kind === 'solved' ? `${attempt.ref}: found it.` : after.status.kind === 'checking' ? `Checking ${attempt.ref}.` : `${attempt.ref} is the game move. Try another.`)
+      return
+    }
     const result = playOnBoard(skeleton, ply, preview, boardMoveToUci(view.fen, orig, dest))
     if (result.kind === 'game') go(result.ply)
     else if (result.kind === 'line') showLine(result.line, result.index) // announced by the preview effect above
   }
-  const movable = waiting || total === 0 ? undefined : { dests, onMove: onBoardMove }
+  const practiceLocked = !!practice && (practice.done || practice.status.kind !== 'trying' || !!preview)
+  const movable = waiting || total === 0 || practiceLocked ? undefined : { dests, onMove: onBoardMove }
 
-  const plates = platesFor({ headers, report, view, orientation })
+  // Practice shows each position from the side to move.
+  const boardOrientation = practice ? practice.puzzles[practice.at].color : orientation
+  const plates = platesFor({ headers, report, view, orientation: boardOrientation })
   const evalBar = exploredMove
     ? { ...evalBarData([exploredMove], 1), evalText: evalAfter(exploredMove) }
     : evalFor(moves, ply, view, !!preview)
@@ -428,7 +519,7 @@ export function Review({ game, routePly = 0, routeOverview = false, initialPrevi
     plansOn,
     onTogglePlans: togglePlans,
     onFlip: flipBoard,
-    hideNextMistake: ply === 0,
+    hideNextMistake: ply === 0 || !!practice,
   }
 
   // A move of the game on the board (played from the overview's text, say): the strip offers its explanation.
@@ -438,7 +529,7 @@ export function Review({ game, routePly = 0, routeOverview = false, initialPrevi
       ? { label: refWithSymbol(moves[stepPly - 1] ?? skeleton[stepPly - 1]), onOpen: () => goVisible(stepPly) }
       : null
 
-  const strip: PreviewStripProps | null = preview && {
+  const strip: PreviewStripProps | null = practice || !preview ? null : {
     label: lineLabel(preview.line, anchorIsError(skeleton, moves, preview.line.anchor)),
     startPly: preview.line.startPly,
     steps: preview.line.steps,
@@ -454,7 +545,7 @@ export function Review({ game, routePly = 0, routeOverview = false, initialPrevi
 
   const rail = railItems(nav)
   const analysing = analysingPly(game)
-  const railProps: KeyMomentRailProps | null = overview
+  const railProps: KeyMomentRailProps | null = overview || practice
     ? null
     : {
         items: rail.items.map(item => ({ ply: item.ply, ref: item.ref, cls: item.cls as Classification })),
@@ -495,7 +586,33 @@ export function Review({ game, routePly = 0, routeOverview = false, initialPrevi
     if (target) onJump(target.ply)
   }
 
-  const card = explored ? (
+  const practicePuzzle = practice ? practice.puzzles[practice.at] : null
+  const card = practice && practicePuzzle ? (
+    <PracticeCard
+      state={practice}
+      perspective={game.perspective}
+      onShowAnswer={() => {
+        setPractice(showAnswer(practice))
+        showAttempt(practicePuzzle, practicePuzzle.best, 'better')
+        announce(`The best move was ${practicePuzzle.best.ref}.`)
+      }}
+      onNext={() => {
+        const after = nextPuzzle(practice)
+        setPractice(after)
+        if (!after.done) {
+          practiceAt(after.puzzles[after.at])
+          announce(`Practice: position ${after.at + 1} of ${after.puzzles.length}.`)
+        }
+      }}
+      onExplain={target => {
+        practicePly.current = null
+        setPractice(null)
+        go(target)
+      }}
+      onStop={stopPractice}
+      onRestart={beginPractice}
+    />
+  ) : explored ? (
     <SideLineCard
       state={explored}
       perspective={game.perspective}
@@ -516,6 +633,7 @@ export function Review({ game, routePly = 0, routeOverview = false, initialPrevi
       onPlayLine={playFromText}
       onStart={() => (returnTo ? go(returnTo.ply) : startInfo && go(startInfo.ply))}
       onCycleClass={onCycleClass}
+      practice={puzzles.length ? { count: puzzles.length, whose: whoseMistakes(puzzles, game.perspective), onStart: beginPractice } : null}
       active={active}
       notice={notice}
       showFooter={!touch}
@@ -633,7 +751,7 @@ export function Review({ game, routePly = 0, routeOverview = false, initialPrevi
         <main className="workspace" data-mode={mode} data-overview={overview ? '' : undefined}>
           <Stage
             view={view}
-            orientation={orientation}
+            orientation={boardOrientation}
             shapes={shapes}
             preview={preview}
             plates={plates}
@@ -674,7 +792,7 @@ export function Review({ game, routePly = 0, routeOverview = false, initialPrevi
           </div>
         </main>
 
-        {touch && (
+        {touch && !practice && (
           <MobileBar
             mode={barMode}
             middle={{ label: middle.label, kind: middle.kind, onPress: middlePress }}

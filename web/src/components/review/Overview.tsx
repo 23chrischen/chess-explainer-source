@@ -30,6 +30,8 @@ export interface OverviewProps {
   /** The footer primary was pressed: start the review, or go back to `returnTo`. */
   onStart: () => void
   onCycleClass: (side: Side, cls: Classification) => void
+  /** Practice mode: replay the mistakes as puzzles. `whose`: "your", "Black's", or "the" when both sides made them. */
+  practice?: { count: number; whose: string; onStart: () => void } | null
   active?: Active
   notice?: StreamNoticeProps | null
   /** False on the touch layouts: the bottom bar carries the primary there. */
@@ -54,6 +56,7 @@ export function Overview({
   onPlayLine,
   onStart,
   onCycleClass,
+  practice,
   active,
   notice,
   showFooter = true,
@@ -74,6 +77,11 @@ export function Overview({
   const primary = returnTo ? `Back to ${returnTo.label}` : startTarget ? `Start the review · ${startTarget.label}` : ''
 
   const rowProps = { context, onPlayLine, active }
+  const practiceButton = practice && (
+    <button type="button" className="btn btn-secondary" onClick={practice.onStart}>
+      {`Practise ${practice.whose} ${practice.count === 1 ? 'mistake' : `${practice.count} mistakes`}`}
+    </button>
+  )
 
   return (
     <section
@@ -123,6 +131,7 @@ export function Overview({
               ) : (
                 <p className="mt-2 text-ui text-body">No turning points — neither side made a serious mistake.</p>
               )}
+              {!showFooter && practiceButton && <p className="mt-3">{practiceButton}</p>}
             </>
           ) : (
             <>
@@ -182,7 +191,8 @@ export function Overview({
               {primary}
             </button>
           )}
-          {showHint && <p className="hidden self-center text-ui text-muted @min-[600px]/overview:block">N jumps between mistakes · ? lists all shortcuts</p>}
+          {practiceButton}
+          {showHint && !practiceButton && <p className="hidden self-center text-ui text-muted @min-[600px]/overview:block">N jumps between mistakes · ? lists all shortcuts</p>}
         </footer>
       )}
     </section>
