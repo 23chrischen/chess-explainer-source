@@ -150,6 +150,7 @@ class History:
     recent_balances: list[int] = field(default_factory=list)  # mover's balance, most recent first
     last_captured: Optional[chess.PieceType] = None  # what the opponent just took
     before_capture: Optional[int] = None             # mover's balance before that capture
+    answered_mine: bool = False                      # that capture took back the mover's own capture
 
 
 # ---------------------------------------------------------------------------
@@ -482,7 +483,10 @@ class _MoveExplainer:
             p = p.prev.prev if p.prev is not None else None
         if last is None:
             return History(last, balances)
-        return History(last, balances, captured_piece_type(prev.board, prev.move), balance(prev.board, self.me))
+        mine = prev.prev
+        answered = mine is not None and mine.board.is_capture(mine.move) and mine.move.to_square == last
+        return History(last, balances, captured_piece_type(prev.board, prev.move), balance(prev.board, self.me),
+                       answered)
 
     def _reply_history(self) -> History:
         """History from the opponent's side, for describing their reply."""
@@ -496,7 +500,9 @@ class _MoveExplainer:
             p = p.prev.prev if p.prev is not None else None
         if last is None:
             return History(last, balances)
-        return History(last, balances, self.captured, balance(self.board, self.opp))
+        prev = self.ctx.prev
+        answered = prev is not None and prev.board.is_capture(prev.move) and prev.move.to_square == last
+        return History(last, balances, self.captured, balance(self.board, self.opp), answered)
 
     # -- threat helpers -----------------------------------------------------------
     def threat_persists(self, t: ThreatInfo) -> bool:
@@ -900,6 +906,14 @@ class _MoveExplainer:
             return f"is no better for {self.side(self.opp)} ({format_score(line.score)})"
         e = expected_score(score)
         if e >= 0.75:
+            end = self.after.copy(stack=False)
+            for m in list(line.pv)[:6]:
+                if m not in end.legal_moves:
+                    break
+                end.push(m)
+            if not end.pieces(chess.QUEEN, chess.WHITE) and not end.pieces(chess.QUEEN, chess.BLACK):
+                # 37.Rxg7+ Qxg7 38.Qxg7+ Kxg7 39.a5: the queens are gone, there is no attack left
+                return f"leaves {self.side(self.me)} with a winning endgame ({format_score(line.score)})"
             return f"leaves {self.side(self.me)} with a decisive attack ({format_score(line.score)})"
         if e >= SAC_FAVORS:
             return f"still favors {self.side(self.me)} ({format_score(line.score)})"
@@ -1061,6 +1075,14 @@ class _MoveExplainer:
                 return [Reason("recapture", P_MATERIAL,
                                f"{self.say('recaptures')} on {chess.square_name(move.to_square)}{note}.",
                                f"{self.ref} takes back the {victim_word} that captured {self.v.poss(self.me)} {lost}{note}.")]
+            more = self._win_after_regain()
+            if more:
+                # 20...Bxc5+ 21.Kh1 Qxd7: the knight comes back with check, and the queen falls too.
+                self.tag("wins-material")
+                return [Reason("wins-material", P_TACTIC,
+                               f"{self.say('wins', f'back the {victim_word}')}, and {more}.",
+                               f"{self.ref} wins back the {victim_word} on {chess.square_name(move.to_square)}, "
+                               f"and {more}: {outcome.text(skip=1, plies=self._regain_plies)}.")]
             return [Reason("recapture", P_MATERIAL,
                            f"{self.say('wins', f'back the {victim_word}')}{note}.",
                            f"{self.ref} wins back the material by taking the {victim_word} on "
@@ -1097,6 +1119,26 @@ class _MoveExplainer:
             return [self._trade_reason(ex)]
         return []
 
+    _regain_plies = 0
+
+    def _win_after_regain(self) -> str:
+        """A capture that wins material back and then more at once: "then 21...Qxd7 takes the
+        queen".  The extra piece (a knight or more) must be taken on the mover's next move and
+        mostly kept."""
+        outcome = self.outcome
+        base = value(self.captured)
+        for ply, side, piece in outcome.captures:
+            if ply != 2 or side != self.me or value(piece) < 3:
+                continue
+            if outcome.material_by(min(ply + 2, len(outcome.settled))) < base + value(piece) - 1:
+                continue
+            if outcome.material_by(LONG) < base + value(piece) - 3:
+                continue  # most of it must stick (a minor piece for pawns deep in the line is noise)
+            self._regain_plies = ply + 1
+            ref = move_ref(outcome.board_at(ply), outcome.moves[ply])
+            return f"then {ref} takes the {PIECE_NAMES[piece]}"
+        return ""
+
     def _capture_tactic_reason(self, net: int) -> Optional[Reason]:
         """A capture that is also a fork (or trap) and wins far more than it takes:
         9...Nxc2+ forks king, queen and rook, so "wins a pawn" undersells it."""
@@ -1126,6 +1168,15 @@ class _MoveExplainer:
         if outcome.gain(quick=3) < 1:
             return []
         target = outcome.material_by(3)
+        if _checking_capture_goes_on(outcome) and outcome.gain(quick=5) > target:
+            # 3...Qh4+ 4.Ke2 Qxe4+ 5.Kf2 Qxf5+: the capture checks and the haul goes on.
+            longer = self._quiet_win_for(outcome.gain(quick=5))
+            if longer:
+                return longer
+        return self._quiet_win_for(target)
+
+    def _quiet_win_for(self, target: int) -> list[Reason]:
+        outcome = self.outcome
         plies, needs_settle = outcome.decisive(target)
         gained, lost = outcome.transaction(plies, needs_settle)
         what = outcome.describe(plies, needs_settle)
@@ -1720,7 +1771,10 @@ class _MoveExplainer:
         held = self._what_it_holds()
         alt_ref = move_ref(self.board, alt.move)
         # 13.Rd1! "traps the queen on d8 and takes the open d-file": the file is not the point.
-        ideas = [c for c in _purpose_clauses(self.board, self.move, self.v, line=self.ctx.best_line, history=self.history)
+        # The same line as the long text (move + reply): 3...Qh4+ 4.g3 Qxe4+ 5.Qe2 Qxh1 "wins a rook and a
+        # pawn", not "wins a pawn" from a shorter multipv line.
+        ideas = [c for c in _purpose_clauses(self.board, self.move, self.v, line=self.ctx.best_line,
+                                             outcome=self.outcome, history=self.history)
                  if not c.startswith(("forces mate", "captures") + _STATIC_BETTER)]
         short = f"The only move that {held}" + (f": it {join_list(ideas[:2])}." if ideas else ".")
         long = f"{self.ref} is the only move that {held}: the next-best try, {alt_ref}, {self._alt_consequence(alt, alt_outcome)}."
@@ -2101,8 +2155,8 @@ class _MoveExplainer:
     def _plan_reasons(self, existing: list[Reason]) -> list[Reason]:
         """Explain a quiet move by what it prepares in the engine's line."""
         reply = self.ctx.reply_line
-        if not reply or len(reply.pv) < 2 or self.captured or self.board.is_check():
-            return []
+        if not reply or len(reply.pv) < 2 or self.captured or self.board.is_check() or self.move.promotion:
+            return []  # 87.b8=Q: "the pawn is on its way to d6" is nonsense for a new queen
         board = self.after.copy(stack=False)
         if reply.pv[0] not in board.legal_moves:
             return []
@@ -3356,6 +3410,10 @@ class _MoveExplainer:
         restores = balance(after_best, self.me) <= balance(prev_board, self.me) + 1
         if self.history.last_capture_square == best_move.to_square and self.board.is_capture(best_move) and restores:
             return self._missed_recapture_reason()
+        if self.captured and value(self.captured) >= target and any(
+                best.board_at(i).is_capture(m) and m.to_square == self.move.to_square
+                for i, m in enumerate(best.moves[:QUICK]) if i % 2 == 0):
+            return None  # 69...Kxf5 took the pawn that 69...Ke4 70.Kc3 Kxf5 wins: the difference lies elsewhere
         self.tag("missed-win")
         motif = motif_phrase(self.board, best_move)
         captured = captured_piece_type(self.board, best_move)
@@ -4430,6 +4488,8 @@ def _trade_back_clause(board: chess.Board, move: chess.Move, history: History,
         return ""
     if history.last_capture_square == move.to_square or value(captured) < 3:
         return ""
+    if history.answered_mine:
+        return ""  # 16...Nxe2+ 17.Qxe2 Qxf4: a trade, then a fresh win, not material "won back"
     if captured == history.last_captured:
         return f"wins back the {PIECE_NAMES[captured]}"
     now = balance(board, board.turn)
@@ -4438,6 +4498,16 @@ def _trade_back_clause(board: chess.Board, move: chess.Move, history: History,
     if now + outcome.material_by(LONG) == history.before_capture:
         return "wins the material back"
     return ""
+
+
+def _checking_capture_goes_on(outcome: LineOutcome) -> bool:
+    """The mover's second move captures with check, and the same piece captures again on its
+    next move (3...Qh4+ 4.Ke2 Qxe4+ 5.Kf2 Qxf5+, or 4.g3 Qxe4+ 5.Qe2 Qxh1): one haul, counted to
+    the end."""
+    moves = outcome.moves
+    if len(moves) < 5 or not outcome.board_at(2).is_capture(moves[2]) or not outcome.board_at(3).is_check():
+        return False
+    return moves[4].from_square == moves[2].to_square and outcome.board_at(4).is_capture(moves[4])
 
 
 def _has_pieces(board: chess.Board, color: chess.Color) -> bool:
@@ -4487,6 +4557,11 @@ def _purpose_clauses(
         kept = outcome.gain(quick=quick)
         if captured and kept < 1 and outcome.gain(quick=QUICK) >= 2:
             # 10.Nxe5 Nxe5 11.Qh5+ and 12.Qxe5: not "trades knights" but a won piece.
+            quick = QUICK
+            kept = outcome.gain(quick=quick)
+        elif (not captured and kept >= 1 and _checking_capture_goes_on(outcome)
+              and outcome.gain(quick=QUICK) > kept):
+            # 3...Qh4+ 4.g3 Qxe4+ 5.Qe2 Qxh1: the capture checks and the haul goes on.
             quick = QUICK
             kept = outcome.gain(quick=quick)
         if kept >= 1:

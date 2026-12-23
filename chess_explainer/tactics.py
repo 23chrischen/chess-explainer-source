@@ -223,6 +223,8 @@ def trapped_pieces(board: chess.Board, color: chess.Color) -> list[int]:
         piece_type = board.piece_type_at(sq)
         if piece_type in (chess.PAWN, chess.KING) or gain < 2:
             continue
+        if board.is_pinned(color, sq):
+            continue  # 16.Bf4 Qd6, 31...Bd4 Rf2: pinned to the king, which is a pin, not a trap
         escapes = [m for m in board.legal_moves if m.from_square == sq]
         if all(see(board, m) < 0 for m in escapes):
             trapped.append(sq)

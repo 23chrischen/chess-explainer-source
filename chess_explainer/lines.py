@@ -285,7 +285,16 @@ def point_plies(outcome: LineOutcome, window: int = 8) -> int:
     if not held:
         return 0
     gain = max(settled[k] for k in held)
-    return next(k for k in held if settled[k] == gain) + 1
+    point = next(k for k in held if settled[k] == gain) + 1
+    # 13...Bxg5+ 14.Nxg5 Qxg5+: the piece is taken back and taken again.  Stopping at the
+    # recapture shows an even trade, so run on until the gain is back on the board.
+    if point < len(settled) and outcome.raw[point] < gain:
+        for k in range(point + 1, len(settled)):
+            if settled[k] < gain:
+                break
+            if outcome.raw[k] >= gain:
+                return k + 1
+    return point
 
 # ---------------------------------------------------------------------------
 # Describing material transactions
